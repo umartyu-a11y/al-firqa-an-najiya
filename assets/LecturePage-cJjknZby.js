@@ -1,4 +1,4 @@
-import{c as ae,r as m,j as e,t as a,_ as B,a as q,g as se,f as j,D as de}from"./index-DYc5RBEq.js";import{HandwritingPad as le}from"./HandwritingPad-ji9ABJL6.js";import{l as ie}from"./lectureNotes-CiF8u8y3.js";import{lectureOutlines as K}from"./lecture-outlines-D3LLFJyb.js";import{B as ne}from"./bookmark-BhApc9re.js";/**
+import{c as ae,r as m,j as e,t as a,_ as B,a as q,g as se,f as j,D as de}from"./index-mY8JrseP.js";import{HandwritingPad as le}from"./HandwritingPad-tZrW27Ut.js";import{l as ie}from"./lectureNotes-CiF8u8y3.js";import{lectureOutlines as K}from"./lecture-outlines-D3LLFJyb.js";import{B as ne}from"./bookmark-D3l-yD6Y.js";/**
  * @license lucide-react v0.453.0 - ISC
  *
  * This source code is licensed under the ISC license.
