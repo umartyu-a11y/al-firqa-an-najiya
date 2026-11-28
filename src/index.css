@@ -369,6 +369,34 @@ main > section:first-child {
   }
 }
 
+html[dir='rtl'] body {
+  direction: rtl;
+}
+
+html[dir='rtl'] .text-left {
+  text-align: right;
+}
+
+html[dir='rtl'] .text-right {
+  text-align: left;
+}
+
+html[dir='rtl'] input[type='range'] {
+  direction: ltr;
+}
+
+html[dir='rtl'] .home-hero::after,
+html[dir='rtl'] .player-dock .player-shell::after {
+  right: auto;
+  left: -75px;
+}
+
+@media (max-width: 640px) {
+  html[dir='rtl'] .home-hero::after {
+    left: -210px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

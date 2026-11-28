@@ -1,3 +1,4 @@
+import { t } from './lib/i18n';
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Lecture } from './types';
@@ -196,24 +197,24 @@ export function CourseSourceText({ lecture }: { lecture: Lecture }) {
   return (
     <section className="panel p-5 sm:p-6" aria-labelledby="source-text-heading">
       <header className="border-b border-black/5 pb-4 dark:border-white/10">
-        <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Материалы первоисточника</div>
-        <h2 id="source-text-heading" className="mt-2 font-display text-3xl tracking-[-0.04em] text-text dark:text-darktext">Текст урока №{lecture.lessonNumber}</h2>
-        <p className="mt-2 max-w-4xl text-xs leading-6 text-muted dark:text-darkmuted">{source.attribution} Формулировки и порядок текста сохранены; это публикация источника, а не отдельная редакционная проверка проекта.</p>
+        <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">{t("Материалы первоисточника")}</div>
+        <h2 id="source-text-heading" className="mt-2 font-display text-3xl tracking-[-0.04em] text-text dark:text-darktext">{t("Текст урока №")}{lecture.lessonNumber}</h2>
+        <p className="mt-2 max-w-4xl text-xs leading-6 text-muted dark:text-darkmuted">{source.attribution} {t("Формулировки и порядок текста сохранены; это публикация источника, а не отдельная редакционная проверка проекта.")}</p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <a href={source.sourceUrl} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center underline decoration-[#B99647]/50 underline-offset-4">Открыть исходную страницу</a>
-          {source.pdfUrl && <a href={source.pdfUrl} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center underline decoration-[#B99647]/50 underline-offset-4">Открыть полный PDF книги «Три основы»</a>}
+          <a href={source.sourceUrl} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center underline decoration-[#B99647]/50 underline-offset-4">{t("Открыть исходную страницу")}</a>
+          {source.pdfUrl && <a href={source.pdfUrl} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center underline decoration-[#B99647]/50 underline-offset-4">{t("Открыть полный PDF книги «Три основы»")}</a>}
         </div>
       </header>
 
-      {sourcePage === null && !loadFailed && <p className="mt-4 text-sm text-muted dark:text-darkmuted">Загрузка текста…</p>}
-      {loadFailed && <p className="mt-4 text-sm text-muted dark:text-darkmuted">Не удалось загрузить локальный текстовый файл. Откройте его на официальной странице источника.</p>}
+      {sourcePage === null && !loadFailed && <p className="mt-4 text-sm text-muted dark:text-darkmuted">{t("Загрузка текста…")}</p>}
+      {loadFailed && <p className="mt-4 text-sm text-muted dark:text-darkmuted">{t("Не удалось загрузить локальный текстовый файл. Откройте его на официальной странице источника.")}</p>}
       {lessonText && (
         <details open className="mt-4">
-          <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B99647] dark:text-darktext">Текст, опубликованный для этого урока</summary>
+          <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B99647] dark:text-darktext">{t("Текст, опубликованный для этого урока")}</summary>
           <article className="mt-3 space-y-4 border-t border-black/5 pt-4 dark:border-white/10">{renderText(lessonText)}</article>
         </details>
       )}
-      {sourcePage !== null && !lessonText && <p className="mt-4 text-sm text-muted dark:text-darkmuted">{missingTextMessage} <a href={source.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-[#B99647]/50 underline-offset-4">Открыть первоисточник</a>.</p>}
+      {sourcePage !== null && !lessonText && <p className="mt-4 text-sm text-muted dark:text-darkmuted">{missingTextMessage} <a href={source.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-[#B99647]/50 underline-offset-4">{t("Открыть первоисточник")}</a>.</p>}
     </section>
   );
 }

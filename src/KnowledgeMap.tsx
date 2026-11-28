@@ -1,3 +1,4 @@
+import { t } from './lib/i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, BookOpenText, FileText, Headphones, Link2, Mic, Search, Star, Tag } from 'lucide-react';
 import { bookData } from './data/books';
@@ -376,7 +377,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
       setVoiceListening(false);
       voiceRecognitionRef.current?.abort();
       releaseVoiceMeter();
-      setVoiceMessage('Запуск голосового поиска отменён.');
+      setVoiceMessage(t('Запуск голосового поиска отменён.'));
       return;
     }
     if (voiceListening) {
@@ -385,18 +386,18 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
       voiceRecognitionRef.current = null;
       setVoiceListening(false);
       releaseVoiceMeter();
-      setVoiceMessage('Голосовой поиск остановлен.');
+      setVoiceMessage(t('Голосовой поиск остановлен.'));
       return;
     }
     const Recognition = getVoiceRecognitionConstructor();
     if (!Recognition) {
-      setVoiceMessage('Голосовой ввод не поддерживается этим браузером.');
+      setVoiceMessage(t('Голосовой ввод не поддерживается этим браузером.'));
       return;
     }
 
     const requestId = ++voiceRequestIdRef.current;
     setVoiceStarting(true);
-    setVoiceMessage('Запрашиваем доступ к микрофону…');
+    setVoiceMessage(t('Запрашиваем доступ к микрофону…'));
     let stream: MediaStream;
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('microphone-unavailable');
@@ -449,14 +450,14 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
         ? error.message
         : error instanceof Error ? error.name : '';
       const messages: Record<string, string> = {
-        NotAllowedError: 'Для измерения уровня разрешите доступ к микрофону в браузере.',
-        NotFoundError: 'Микрофон не найден. Подключите микрофон и попробуйте снова.',
-        NotReadableError: 'Не удалось открыть микрофон. Проверьте, не занят ли он другим приложением.',
-        SecurityError: 'Доступ к микрофону недоступен в этом контексте. Откройте сайт по защищённому HTTPS-соединению.',
-        'audio-meter-unavailable': 'Этот браузер не поддерживает локальный измеритель уровня звука.',
-        'microphone-unavailable': 'Браузер не предоставляет доступ к микрофону; голосовой поиск недоступен.'
+        NotAllowedError: t('Для измерения уровня разрешите доступ к микрофону в браузере.'),
+        NotFoundError: t('Микрофон не найден. Подключите микрофон и попробуйте снова.'),
+        NotReadableError: t('Не удалось открыть микрофон. Проверьте, не занят ли он другим приложением.'),
+        SecurityError: t('Доступ к микрофону недоступен в этом контексте. Откройте сайт по защищённому HTTPS-соединению.'),
+        'audio-meter-unavailable': t('Этот браузер не поддерживает локальный измеритель уровня звука.'),
+        'microphone-unavailable': t('Браузер не предоставляет доступ к микрофону; голосовой поиск недоступен.')
       };
-      setVoiceMessage(messages[errorName] || 'Не удалось получить уровень сигнала микрофона. Проверьте разрешения и попробуйте снова.');
+      setVoiceMessage(messages[errorName] || t('Не удалось получить уровень сигнала микрофона. Проверьте разрешения и попробуйте снова.'));
       return;
     }
 
@@ -468,7 +469,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
       if (requestId !== voiceRequestIdRef.current) return;
       setVoiceStarting(false);
       setVoiceListening(true);
-      setVoiceMessage('Говорите — результаты поиска обновятся по распознанным словам, уровень микрофона показан рядом.');
+      setVoiceMessage(t('Говорите — результаты поиска обновятся по распознанным словам, уровень микрофона показан рядом.'));
     };
     recognition.onresult = (event) => {
       const transcript = Array.from({ length: event.results.length }, (_, index) => event.results[index][0]?.transcript || '').join(' ').trim();
@@ -480,12 +481,12 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
       setVoiceListening(false);
       releaseVoiceMeter();
       const messages: Record<string, string> = {
-        'not-allowed': 'Разрешите доступ к микрофону в настройках браузера и попробуйте снова.',
-        'service-not-allowed': 'Браузер не разрешил службу распознавания речи.',
-        'no-speech': 'Речь не обнаружена. Нажмите на микрофон и попробуйте ещё раз.',
-        network: 'Служба распознавания речи недоступна. Проверьте соединение и попробуйте снова.'
+        'not-allowed': t('Разрешите доступ к микрофону в настройках браузера и попробуйте снова.'),
+        'service-not-allowed': t('Браузер не разрешил службу распознавания речи.'),
+        'no-speech': t('Речь не обнаружена. Нажмите на микрофон и попробуйте ещё раз.'),
+        network: t('Служба распознавания речи недоступна. Проверьте соединение и попробуйте снова.')
       };
-      setVoiceMessage(messages[event.error] || 'Не удалось распознать речь. Попробуйте ещё раз или введите запрос вручную.');
+      setVoiceMessage(messages[event.error] || t('Не удалось распознать речь. Попробуйте ещё раз или введите запрос вручную.'));
     };
     recognition.onend = () => {
       if (requestId !== voiceRequestIdRef.current) return;
@@ -503,7 +504,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
       setVoiceStarting(false);
       setVoiceListening(false);
       releaseVoiceMeter();
-      setVoiceMessage('Не удалось запустить микрофон. Попробуйте ещё раз или введите запрос вручную.');
+      setVoiceMessage(t('Не удалось запустить микрофон. Попробуйте ещё раз или введите запрос вручную.'));
     }
   };
 
@@ -530,7 +531,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
     return graph.nodes
       .filter((node) => (kindFilter === 'all' || node.kind === kindFilter)
         && (!selectedTaxonomy || taxonomyNodeIds.has(node.id))
-        && (!needle || `${node.title} ${node.description} ${node.status}`.toLocaleLowerCase().includes(needle)))
+        && (!needle || `${node.title} ${node.description} ${t(node.status)}`.toLocaleLowerCase().includes(needle)))
       .slice(0, 12);
   }, [graph.edges, graph.nodes, kindFilter, nodeById, query, taxonomyFilterId, taxonomyFilters]);
 
@@ -574,13 +575,13 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
     <main className="space-y-6">
       <section className="panel p-7 sm:p-9">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#B99647]/15 bg-[#B99647]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#806639] dark:border-[#D9BC69]/20 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">
-          <Link2 size={14} aria-hidden="true" /> Карта знаний · связи из каталога
+          <Link2 size={14} aria-hidden="true" /> {t("Карта знаний · связи из каталога")}
         </div>
-        <h1 className="font-display text-4xl leading-tight tracking-[-0.04em] text-text dark:text-darktext sm:text-5xl">Карта знаний</h1>
+        <h1 className="font-display text-4xl leading-tight tracking-[-0.04em] text-text dark:text-darktext sm:text-5xl">{t("Карта знаний")}</h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted dark:text-darkmuted">
-          Карта показывает только связи, явно записанные в текущих данных: книга, аудиокурс, уроки, метаданные, конспект и указанные в нём источники. Главы и неподтверждённые связи не добавляются.
+          {t("Карта показывает только связи, явно записанные в текущих данных: книга, аудиокурс, уроки, метаданные, конспект и указанные в нём источники. Главы и неподтверждённые связи не добавляются.")}
         </p>
-        <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted dark:text-darkmuted" aria-label="Размер карты">
+        <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted dark:text-darkmuted" aria-label={t("Размер карты")}>
           <span className="rounded-full border border-black/5 px-3 py-2 dark:border-white/10">{formatRussianCount(bookData.length, 'книга', 'книги', 'книг')}</span>
           <span className="rounded-full border border-black/5 px-3 py-2 dark:border-white/10">{formatRussianCount(cycles.length, 'аудиокурс', 'аудиокурса', 'аудиокурсов')}</span>
           <span className="rounded-full border border-black/5 px-3 py-2 dark:border-white/10">{formatRussianCount(lectureData.length, 'урок', 'урока', 'уроков')}</span>
@@ -588,17 +589,17 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
         </div>
       </section>
 
-      <div role="group" aria-label="Раздел карты знаний" className="inline-flex flex-wrap gap-1 rounded-full border border-black/5 bg-white/70 p-1 dark:border-white/10 dark:bg-[#15221A]/80">
-        <button type="button" onClick={() => setActiveTab('map')} aria-pressed={activeTab === 'map'} className={`min-h-10 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === 'map' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'text-muted hover:text-text dark:text-darkmuted dark:hover:text-darktext'}`}>Карта</button>
+      <div role="group" aria-label={t("Раздел карты знаний")} className="inline-flex flex-wrap gap-1 rounded-full border border-black/5 bg-white/70 p-1 dark:border-white/10 dark:bg-[#15221A]/80">
+        <button type="button" onClick={() => setActiveTab('map')} aria-pressed={activeTab === 'map'} className={`min-h-10 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === 'map' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'text-muted hover:text-text dark:text-darkmuted dark:hover:text-darktext'}`}>{t("Карта")}</button>
         <button type="button" onClick={() => setActiveTab('favorites')} aria-pressed={activeTab === 'favorites'} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === 'favorites' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'text-muted hover:text-text dark:text-darkmuted dark:hover:text-darktext'}`}>
-          <Star size={14} aria-hidden="true" /> Избранное <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs dark:bg-white/10">{favoriteNodes.length}</span>
+          <Star size={14} aria-hidden="true" /> {t("Избранное")} <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs dark:bg-white/10">{favoriteNodes.length}</span>
         </button>
       </div>
 
       {activeTab === 'map' ? (
         <>
       <section className="panel p-5 sm:p-6" aria-labelledby="knowledge-search-heading">
-        <h2 id="knowledge-search-heading" className="font-display text-2xl text-text dark:text-darktext">Найти узел карты</h2>
+        <h2 id="knowledge-search-heading" className="font-display text-2xl text-text dark:text-darktext">{t("Найти узел карты")}</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_13rem_16rem]">
           <div className="flex min-h-12 items-center gap-2 rounded-2xl border border-black/5 bg-[#F8F6EF] px-4 dark:border-white/10 dark:bg-[#1C2B23] md:col-span-2 lg:col-span-1">
             <Search size={17} className="shrink-0 text-muted dark:text-darkmuted" aria-hidden="true" />
@@ -606,17 +607,17 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Искать по названиям и метаданным…"
-              aria-label="Поиск узлов карты знаний"
+              placeholder={t("Искать по названиям и метаданным…")}
+              aria-label={t("Поиск узлов карты знаний")}
               className="w-full bg-transparent text-sm text-text outline-none placeholder:text-muted dark:text-darktext dark:placeholder:text-darkmuted"
             />
             <button
               type="button"
               onClick={toggleVoiceSearch}
               disabled={!voiceSupported && !voiceMessage}
-              aria-label={voiceActive ? 'Остановить голосовой поиск' : 'Начать голосовой поиск'}
+              aria-label={t(voiceActive ? 'Остановить голосовой поиск' : 'Начать голосовой поиск')}
               aria-pressed={voiceActive}
-              title={voiceActive ? 'Остановить голосовой поиск' : voiceSupported ? 'Искать голосом' : 'Голосовой поиск недоступен в этом браузере'}
+              title={t(voiceActive ? 'Остановить голосовой поиск' : voiceSupported ? 'Искать голосом' : 'Голосовой поиск недоступен в этом браузере')}
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99647] disabled:cursor-not-allowed disabled:opacity-40 ${voiceActive ? 'bg-[#B99647]/15 text-[#856833] dark:bg-[#D9BC69]/15 dark:text-[#D9BC69]' : 'text-muted hover:bg-black/5 hover:text-text dark:text-darkmuted dark:hover:bg-white/10 dark:hover:text-darktext'}`}
             >
               {voiceListening ? (
@@ -632,16 +633,16 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
             </button>
           </div>
           <label className="rounded-2xl border border-black/5 bg-[#F8F6EF] px-4 py-2 dark:border-white/10 dark:bg-[#1C2B23]">
-            <span className="mb-1 block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Тип узла</span>
-            <select value={kindFilter} onChange={(event) => setKindFilter(event.target.value as 'all' | NodeKind)} className="w-full bg-transparent text-sm text-text outline-none dark:text-darktext" aria-label="Фильтр типа узла">
-              <option value="all">Все типы</option>
-              {(Object.keys(kindLabels) as NodeKind[]).map((kind) => <option key={kind} value={kind}>{kindLabels[kind]}</option>)}
+            <span className="mb-1 block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">{t("Тип узла")}</span>
+            <select value={kindFilter} onChange={(event) => setKindFilter(event.target.value as 'all' | NodeKind)} className="w-full bg-transparent text-sm text-text outline-none dark:text-darktext" aria-label={t("Фильтр типа узла")}>
+              <option value="all">{t("Все типы")}</option>
+              {(Object.keys(kindLabels) as NodeKind[]).map((kind) => <option key={kind} value={kind}>{t(kindLabels[kind])}</option>)}
             </select>
           </label>
           <label className="rounded-2xl border border-black/5 bg-[#F8F6EF] px-4 py-2 dark:border-white/10 dark:bg-[#1C2B23]">
-            <span className="mb-1 block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Категория или тег</span>
-            <select value={taxonomyFilterId} onChange={(event) => setTaxonomyFilterId(event.target.value)} className="w-full bg-transparent text-sm text-text outline-none dark:text-darktext" aria-label="Фильтр категории или тега">
-              <option value="">Все категории и теги</option>
+            <span className="mb-1 block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">{t("Категория или тег")}</span>
+            <select value={taxonomyFilterId} onChange={(event) => setTaxonomyFilterId(event.target.value)} className="w-full bg-transparent text-sm text-text outline-none dark:text-darktext" aria-label={t("Фильтр категории или тега")}>
+              <option value="">{t("Все категории и теги")}</option>
               <optgroup label="Категории">
                 {taxonomyFilters.filter((filter) => filter.relation === 'категория каталога').map((filter) => <option key={filter.id} value={filter.id}>{filter.title}</option>)}
               </optgroup>
@@ -652,19 +653,19 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
           </label>
         </div>
         <p className="mt-3 text-xs leading-5 text-muted dark:text-darkmuted" aria-live="polite">
-          {voiceMessage || (!voiceSupported ? 'Голосовой поиск с измерением уровня не поддерживается этим браузером; можно искать текстом.' : 'RMS-уровень микрофона анализируется локально. Распознавание речи обрабатывает браузер и его поставщик.')}
+          {voiceMessage || t(!voiceSupported ? 'Голосовой поиск с измерением уровня не поддерживается этим браузером; можно искать текстом.' : 'RMS-уровень микрофона анализируется локально. Распознавание речи обрабатывает браузер и его поставщик.')}
         </p>
-        <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10" role="region" aria-label="История поисков">
+        <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10" role="region" aria-label={t("История поисков")}>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-medium text-text dark:text-darktext">Недавние поиски</h3>
-            {searchHistory.length > 0 && <button type="button" onClick={clearSearchHistory} className="text-xs text-muted underline-offset-2 hover:underline dark:text-darkmuted">Очистить историю</button>}
+            <h3 className="text-sm font-medium text-text dark:text-darktext">{t("Недавние поиски")}</h3>
+            {searchHistory.length > 0 && <button type="button" onClick={clearSearchHistory} className="text-xs text-muted underline-offset-2 hover:underline dark:text-darkmuted">{t("Очистить историю")}</button>}
           </div>
           {searchHistory.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {searchHistory.map((item) => {
                 const taxonomy = taxonomyFilters.find((filter) => filter.id === item.taxonomyFilterId);
                 const filterSummary = [
-                  item.kindFilter === 'all' ? 'Все типы' : kindLabels[item.kindFilter],
+                  item.kindFilter === 'all' ? t('Все типы') : t(kindLabels[item.kindFilter]),
                   taxonomy ? `${taxonomy.relation === 'категория каталога' ? 'Категория' : 'Тег'}: ${taxonomy.title}` : item.taxonomyFilterId ? 'Старая категория или тег' : 'Все категории и теги'
                 ].join(' · ');
                 return (
@@ -675,17 +676,17 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
                 );
               })}
             </div>
-          ) : <p className="text-xs text-muted dark:text-darkmuted">Запросы и выбранные фильтры появятся здесь после поиска.</p>}
-          <p className="mt-2 text-[10px] text-muted dark:text-darkmuted">История хранится только в localStorage этого браузера. Её можно очистить в любой момент.</p>
+          ) : <p className="text-xs text-muted dark:text-darkmuted">{t("Запросы и выбранные фильтры появятся здесь после поиска.")}</p>}
+          <p className="mt-2 text-[10px] text-muted dark:text-darkmuted">{t("История хранится только в localStorage этого браузера. Её можно очистить в любой момент.")}</p>
         </div>
         {(query.trim() || taxonomyFilterId) && (
-          <div className="mt-4" role="region" aria-label="Результаты поиска по карте">
+          <div className="mt-4" role="region" aria-label={t("Результаты поиска по карте")}>
             <p className="mb-2 text-sm text-muted dark:text-darkmuted" aria-live="polite">{searchResults.length ? `Показано результатов: ${searchResults.length}${searchResults.length === 12 ? ' (первые 12)' : ''}` : 'Совпадений по заданным условиям нет.'}</p>
             {searchResults.length > 0 && <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
               {searchResults.map((node) => (
                 <button key={node.id} type="button" onClick={() => focusNode(node.id)} className={`flex min-h-14 items-center gap-3 rounded-2xl border border-black/5 p-3 text-left transition hover:border-[#B99647]/50 dark:border-white/10 dark:hover:border-[#D9BC69]/50 ${selectedId === node.id ? 'ring-2 ring-[#B99647]/50 dark:ring-[#D9BC69]/50' : ''}`} aria-current={selectedId === node.id ? 'true' : undefined}>
                   <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${kindColors[node.kind]}`}>{iconForKind(node.kind)}</span>
-                  <span className="min-w-0"><span className="block truncate text-sm font-medium text-text dark:text-darktext">{node.title}</span><span className="block text-xs text-muted dark:text-darkmuted">{kindLabels[node.kind]} · {node.status}</span></span>
+                  <span className="min-w-0"><span className="block truncate text-sm font-medium text-text dark:text-darktext">{node.title}</span><span className="block text-xs text-muted dark:text-darkmuted">{t(kindLabels[node.kind])} · {t(node.status)}</span></span>
                 </button>
               ))}
             </div>}
@@ -697,7 +698,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
         <section className="grid items-start gap-5 xl:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.4fr)]" aria-labelledby="knowledge-network-heading">
           <article className="panel p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Выбранный узел</div>
+              <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">{t("Выбранный узел")}</div>
               <button type="button" onClick={() => toggleFavorite(selected.id)} aria-pressed={selectedIsFavorite} aria-label={selectedIsFavorite ? `Убрать из избранного: ${selected.title}` : `Добавить в избранное: ${selected.title}`} title={selectedIsFavorite ? 'Убрать из избранного' : 'Добавить в избранное'} className={`icon-button shrink-0 ${selectedIsFavorite ? 'text-[#B99647] dark:text-[#D9BC69]' : ''}`}>
                 <Star size={17} className={selectedIsFavorite ? 'fill-current' : ''} aria-hidden="true" />
               </button>
@@ -705,26 +706,26 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
             <div className="mt-4 flex items-start gap-3">
               <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${kindColors[selected.kind]}`}>{iconForKind(selected.kind)}</span>
               <div className="min-w-0">
-                <div className="text-xs text-muted dark:text-darkmuted">{kindLabels[selected.kind]}</div>
+                <div className="text-xs text-muted dark:text-darkmuted">{t(kindLabels[selected.kind])}</div>
                 <h2 className="mt-1 break-words font-display text-2xl leading-tight text-text dark:text-darktext">{selected.title}</h2>
               </div>
             </div>
             <p className="mt-4 text-sm leading-6 text-muted dark:text-darkmuted">{selected.description}</p>
             <div className="mt-4 rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 text-sm dark:border-white/10 dark:bg-[#1C2B23]">
-              <span className="block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Редакционный статус / происхождение</span>
-              <span className="mt-1 block text-text dark:text-darktext">{selected.status}</span>
+              <span className="block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">{t("Редакционный статус / происхождение")}</span>
+              <span className="mt-1 block text-text dark:text-darktext">{t(selected.status)}</span>
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
-              {selected.targetPath && <button type="button" onClick={() => onNavigate(selected.targetPath!)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173D32] px-4 py-2.5 text-sm font-medium text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">Открыть материал <ArrowUpRight size={15} aria-hidden="true" /></button>}
-              {selected.sourceUrl && <a href={selected.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-black/10 px-4 py-2.5 text-sm font-medium text-text dark:border-white/15 dark:text-darktext">{selected.sourceLabel || 'Открыть источник'} <ArrowUpRight size={15} aria-hidden="true" /></a>}
+              {selected.targetPath && <button type="button" onClick={() => onNavigate(selected.targetPath!)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173D32] px-4 py-2.5 text-sm font-medium text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">{t("Открыть материал")} <ArrowUpRight size={15} aria-hidden="true" /></button>}
+              {selected.sourceUrl && <a href={selected.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-black/10 px-4 py-2.5 text-sm font-medium text-text dark:border-white/15 dark:text-darktext">{t(selected.sourceLabel || 'Открыть источник')} <ArrowUpRight size={15} aria-hidden="true" /></a>}
             </div>
           </article>
 
           <div className="panel p-5 sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Связанные узлы</div>
-                <h2 id="knowledge-network-heading" className="mt-1 font-display text-2xl text-text dark:text-darktext">Связи по источникам и метаданным</h2>
+                <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">{t("Связанные узлы")}</div>
+                <h2 id="knowledge-network-heading" className="mt-1 font-display text-2xl text-text dark:text-darktext">{t("Связи по источникам и метаданным")}</h2>
               </div>
               <span className="rounded-full border border-black/5 px-3 py-2 text-xs text-muted dark:border-white/10 dark:text-darkmuted" aria-live="polite">{formatRussianCount(connections.length, 'связь', 'связи', 'связей')}</span>
             </div>
@@ -739,7 +740,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
                       </div>
                       <button type="button" onClick={() => focusNode(node.id)} className="flex min-h-11 w-full items-center gap-3 rounded-xl text-left focus-visible:outline-none">
                         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${kindColors[node.kind]}`}>{iconForKind(node.kind)}</span>
-                        <span className="min-w-0"><span className="block truncate text-sm font-medium text-text underline-offset-4 hover:underline dark:text-darktext">{node.title}</span><span className="block truncate text-xs text-muted dark:text-darkmuted">{kindLabels[node.kind]} · {node.status}</span></span>
+                        <span className="min-w-0"><span className="block truncate text-sm font-medium text-text underline-offset-4 hover:underline dark:text-darktext">{node.title}</span><span className="block truncate text-xs text-muted dark:text-darkmuted">{t(kindLabels[node.kind])} · {t(node.status)}</span></span>
                       </button>
                     </div>
                   ))}
@@ -747,9 +748,9 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
                 {connections.length > 12 && <button type="button" onClick={() => setShowAllConnections((value) => !value)} className="mt-4 min-h-11 rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-text dark:border-white/15 dark:text-darktext">{showAllConnections ? 'Свернуть связи' : `Показать ещё ${connections.length - 12}`}</button>}
               </>
             ) : (
-              <p className="mt-5 rounded-2xl border border-dashed border-black/15 p-4 text-sm leading-6 text-muted dark:border-white/15 dark:text-darkmuted">В доступных данных пока нет связей для этого узла. Новые связи появятся только после добавления источника или явной записи в каталоге.</p>
+              <p className="mt-5 rounded-2xl border border-dashed border-black/15 p-4 text-sm leading-6 text-muted dark:border-white/15 dark:text-darkmuted">{t("В доступных данных пока нет связей для этого узла. Новые связи появятся только после добавления источника или явной записи в каталоге.")}</p>
             )}
-            {selected.kind === 'note' && selected.status.includes('Черновик') && <p className="mt-4 rounded-2xl border border-[#B99647]/20 bg-[#B99647]/10 p-3 text-xs leading-5 text-[#856833] dark:border-[#D9BC69]/20 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">Материал черновой: ссылки и сведения показаны как записи конспекта и не обозначают независимую редакторскую проверку.</p>}
+            {selected.kind === 'note' && selected.status.includes('Черновик') && <p className="mt-4 rounded-2xl border border-[#B99647]/20 bg-[#B99647]/10 p-3 text-xs leading-5 text-[#856833] dark:border-[#D9BC69]/20 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">{t("Материал черновой: ссылки и сведения показаны как записи конспекта и не обозначают независимую редакторскую проверку.")}</p>}
           </div>
         </section>
       )}
@@ -758,9 +759,9 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
         <section className="panel p-5 sm:p-6" aria-labelledby="knowledge-favorites-heading">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Личная подборка</div>
-              <h2 id="knowledge-favorites-heading" className="mt-1 font-display text-3xl text-text dark:text-darktext">Избранные узлы</h2>
-              <p className="mt-2 text-sm text-muted dark:text-darkmuted">Список сохраняется только в localStorage этого браузера.</p>
+              <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">{t("Личная подборка")}</div>
+              <h2 id="knowledge-favorites-heading" className="mt-1 font-display text-3xl text-text dark:text-darktext">{t("Избранные узлы")}</h2>
+              <p className="mt-2 text-sm text-muted dark:text-darkmuted">{t("Список сохраняется только в localStorage этого браузера.")}</p>
             </div>
             <span className="rounded-full border border-black/5 px-3 py-2 text-xs text-muted dark:border-white/10 dark:text-darkmuted">{formatRussianCount(favoriteNodes.length, 'узел', 'узла', 'узлов')}</span>
           </div>
@@ -770,9 +771,9 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
                 <article key={node.id} className="flex min-w-0 items-center gap-2 rounded-2xl border border-black/5 bg-white/70 p-3 dark:border-white/10 dark:bg-[#141414]">
                   <button type="button" onClick={() => { focusNode(node.id); setActiveTab('map'); }} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl text-left focus-visible:outline-none">
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${kindColors[node.kind]}`}>{iconForKind(node.kind)}</span>
-                    <span className="min-w-0"><span className="block truncate text-sm font-medium text-text dark:text-darktext">{node.title}</span><span className="block truncate text-xs text-muted dark:text-darkmuted">{kindLabels[node.kind]} · {node.status}</span></span>
+                    <span className="min-w-0"><span className="block truncate text-sm font-medium text-text dark:text-darktext">{node.title}</span><span className="block truncate text-xs text-muted dark:text-darkmuted">{t(kindLabels[node.kind])} · {t(node.status)}</span></span>
                   </button>
-                  <button type="button" onClick={() => toggleFavorite(node.id)} aria-label={`Убрать из избранного: ${node.title}`} title="Убрать из избранного" className="icon-button h-9 w-9 shrink-0">
+                  <button type="button" onClick={() => toggleFavorite(node.id)} aria-label={`Убрать из избранного: ${node.title}`} title={t("Убрать из избранного")} className="icon-button h-9 w-9 shrink-0">
                     <Star size={16} className="fill-current text-[#B99647] dark:text-[#D9BC69]" aria-hidden="true" />
                   </button>
                 </article>
@@ -781,14 +782,14 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
           ) : (
             <div className="mt-5 rounded-2xl border border-dashed border-black/15 p-6 text-center dark:border-white/15">
               <Star size={22} className="mx-auto text-muted dark:text-darkmuted" aria-hidden="true" />
-              <p className="mt-3 text-sm text-muted dark:text-darkmuted">Пока нет сохранённых узлов. Откройте карту, выберите узел и нажмите на звёздочку.</p>
-              <button type="button" onClick={() => setActiveTab('map')} className="mt-4 min-h-10 rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-text dark:border-white/15 dark:text-darktext">Открыть карту</button>
+              <p className="mt-3 text-sm text-muted dark:text-darkmuted">{t("Пока нет сохранённых узлов. Откройте карту, выберите узел и нажмите на звёздочку.")}</p>
+              <button type="button" onClick={() => setActiveTab('map')} className="mt-4 min-h-10 rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-text dark:border-white/15 dark:text-darktext">{t("Открыть карту")}</button>
             </div>
           )}
         </section>
       )}
 
-      <p className="flex items-start gap-2 px-1 text-xs leading-5 text-muted dark:text-darkmuted"><Link2 size={14} className="mt-0.5 shrink-0" aria-hidden="true" />На текущем этапе в исходных данных нет глав книги и отдельного набора подтверждённых религиозных связей. Карта не создаёт их автоматически.</p>
+      <p className="flex items-start gap-2 px-1 text-xs leading-5 text-muted dark:text-darkmuted"><Link2 size={14} className="mt-0.5 shrink-0" aria-hidden="true" />{t("На текущем этапе в исходных данных нет глав книги и отдельного набора подтверждённых религиозных связей. Карта не создаёт их автоматически.")}</p>
     </main>
   );
 }

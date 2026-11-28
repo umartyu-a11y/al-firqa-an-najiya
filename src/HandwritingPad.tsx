@@ -1,3 +1,4 @@
+import { t } from './lib/i18n';
 import { useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { sanitizeHandwritingStrokes, HANDWRITING_MAX_STROKES } from './lib/handwriting';
@@ -45,7 +46,7 @@ export function HandwritingPreview({ strokes }: { strokes?: HandwritingStroke[] 
   const safeStrokes = sanitizeHandwritingStrokes(strokes);
   if (!safeStrokes.length) return null;
   return (
-    <svg viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} preserveAspectRatio="none" role="img" aria-label="Рукописная заметка" className="mt-3 block h-24 w-full rounded-xl border border-black/5 bg-[#fffefb] dark:border-white/10">
+    <svg viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} preserveAspectRatio="none" role="img" aria-label={t("Рукописная заметка")} className="mt-3 block h-24 w-full rounded-xl border border-black/5 bg-[#fffefb] dark:border-white/10">
       <StrokePaths strokes={safeStrokes} />
     </svg>
   );
@@ -114,16 +115,16 @@ export function HandwritingPad({ strokes = [], onChange, label }: { strokes?: Ha
   return (
     <div className="mt-3 rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 dark:border-white/10 dark:bg-[#1C2B23]">
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="mr-auto text-xs font-medium text-muted dark:text-darkmuted">Рисунок к закладке</span>
-        <button type="button" aria-pressed={tool === 'pencil'} onClick={() => setTool('pencil')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pencil' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>Карандаш</button>
-        <button type="button" aria-pressed={tool === 'pen'} onClick={() => setTool('pen')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pen' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>Перо</button>
+        <span className="mr-auto text-xs font-medium text-muted dark:text-darkmuted">{t("Рисунок к закладке")}</span>
+        <button type="button" aria-pressed={tool === 'pencil'} onClick={() => setTool('pencil')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pencil' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>{t("Карандаш")}</button>
+        <button type="button" aria-pressed={tool === 'pen'} onClick={() => setTool('pen')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pen' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>{t("Перо")}</button>
         <label className="flex min-w-40 items-center gap-2 text-xs text-muted dark:text-darkmuted">
-          <span>Толщина</span>
-          <input type="range" min="1" max="10" step="0.5" value={thicknessMm} onChange={(event) => setThicknessMm(Number(event.target.value))} aria-label="Толщина линии, миллиметры" className="w-full accent-[#B99647] dark:accent-[#D9BC69]" />
-          <output className="w-10 text-right tabular-nums">{thicknessMm} мм</output>
+          <span>{t("Толщина")}</span>
+          <input type="range" min="1" max="10" step="0.5" value={thicknessMm} onChange={(event) => setThicknessMm(Number(event.target.value))} aria-label={t("Толщина линии, миллиметры")} className="w-full accent-[#B99647] dark:accent-[#D9BC69]" />
+          <output className="w-10 text-right tabular-nums">{thicknessMm} {t("мм")}</output>
         </label>
-        <button type="button" disabled={!safeStrokes.length} onClick={() => onChange(safeStrokes.slice(0, -1))} className="rounded-full border border-black/10 px-3 py-2 text-xs text-muted disabled:opacity-40 dark:border-white/10 dark:text-darkmuted">Отменить</button>
-        <button type="button" disabled={!safeStrokes.length} onClick={clear} className="rounded-full border border-black/10 px-3 py-2 text-xs text-muted disabled:opacity-40 dark:border-white/10 dark:text-darkmuted">Очистить</button>
+        <button type="button" disabled={!safeStrokes.length} onClick={() => onChange(safeStrokes.slice(0, -1))} className="rounded-full border border-black/10 px-3 py-2 text-xs text-muted disabled:opacity-40 dark:border-white/10 dark:text-darkmuted">{t("Отменить")}</button>
+        <button type="button" disabled={!safeStrokes.length} onClick={clear} className="rounded-full border border-black/10 px-3 py-2 text-xs text-muted disabled:opacity-40 dark:border-white/10 dark:text-darkmuted">{t("Очистить")}</button>
       </div>
       <svg
         viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
@@ -141,7 +142,7 @@ export function HandwritingPad({ strokes = [], onChange, label }: { strokes?: Ha
         <StrokePaths strokes={safeStrokes} />
         {draft && <StrokePaths strokes={[draft]} />}
       </svg>
-      <p className="mt-2 text-[11px] leading-5 text-muted dark:text-darkmuted">Рисуйте в поле пальцем или стилусом. Штрихи сохраняются вместе с закладкой на этом устройстве.</p>
+      <p className="mt-2 text-[11px] leading-5 text-muted dark:text-darkmuted">{t("Рисуйте в поле пальцем или стилусом. Штрихи сохраняются вместе с закладкой на этом устройстве.")}</p>
     </div>
   );
 }
