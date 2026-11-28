@@ -5,21 +5,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#F2F6FA',
-        card: '#FFFFFF',
-        text: '#111820',
-        muted: '#697481',
-        accent: '#B8874A',
-        darkbg: '#000000',
-        darkcard: '#101010',
-        darktext: '#F5F5F5',
-        darkmuted: '#969696',
-        darkaccent: '#E0821E'
+        background: '#F3F0E8',
+        card: '#FBF9F2',
+        text: '#173D32',
+        muted: '#68766D',
+        accent: '#B99647',
+        darkbg: '#0F1A14',
+        darkcard: '#15221A',
+        darktext: '#F1EEE5',
+        darkmuted: '#ABB3A9',
+        darkaccent: '#D9BC69'
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Fraunces', 'serif'],
-        arabic: ['Amiri', 'serif']
+        sans: ['Montserrat', 'sans-serif'],
+        display: ['Montserrat', 'sans-serif'],
+        arabic: ['Amiri', 'serif'],
+        script: ['Caveat', 'cursive']
       }
     }
   },

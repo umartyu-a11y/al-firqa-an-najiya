@@ -13,7 +13,7 @@ const formatTime = (seconds: number) => {
 const statusTone = (mode: LearningDashboardSnapshot['storage']['mode']) => {
   if (mode === 'cloud-ready') return 'border-emerald-600/20 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300';
   if (mode === 'offline' || mode === 'local-fallback') return 'border-amber-600/20 bg-amber-600/10 text-amber-900 dark:text-amber-300';
-  return 'border-black/10 bg-[#F7F9FC] text-muted dark:border-white/10 dark:bg-[#161616] dark:text-darkmuted';
+  return 'border-black/10 bg-[#F8F6EF] text-muted dark:border-white/10 dark:bg-[#1C2B23] dark:text-darkmuted';
 };
 
 export function LearningDashboard({
@@ -48,14 +48,14 @@ export function LearningDashboard({
         <span role="status" className={`inline-flex w-fit max-w-sm rounded-full border px-3 py-2 text-xs leading-5 ${statusTone(storage.mode)}`}>{storage.label}</span>
       </header>
 
-      <div className="rounded-2xl border border-black/5 bg-[#F7F9FC] p-4 text-sm leading-6 text-muted dark:border-white/10 dark:bg-[#161616] dark:text-darkmuted">
+      <div className="rounded-2xl border border-black/5 bg-[#F8F6EF] p-4 text-sm leading-6 text-muted dark:border-white/10 dark:bg-[#1C2B23] dark:text-darkmuted">
         <p>{storage.description}</p>
         <p className="mt-1 text-xs">Локальный режим включён всегда; облачный статус относится только к тем данным, которые поддерживает адаптер синхронизации.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map((metric) => (
-          <article key={metric.label} className="rounded-2xl border border-black/5 bg-white/70 p-4 dark:border-white/10 dark:bg-[#101010]/60">
+          <article key={metric.label} className="rounded-2xl border border-black/5 bg-white/70 p-4 dark:border-white/10 dark:bg-[#15221A]/60">
             <div className="flex items-center gap-2 text-xs leading-5 text-muted dark:text-darkmuted">{metric.icon}<span>{metric.label}</span></div>
             <div className="mt-3 font-display text-2xl text-text dark:text-darktext">{metric.value}</div>
           </article>
@@ -72,7 +72,7 @@ export function LearningDashboard({
             <ul className="mt-3 space-y-2">
               {recentActivity.map((item) => (
                 <li key={item.lectureId}>
-                  <button type="button" onClick={() => onOpenLecture(item.lectureId)} aria-label={`Открыть лекцию ${item.title}`} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white/70 p-3 text-left transition hover:border-[#B8874A]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8874A] dark:border-white/10 dark:bg-[#101010]/60">
+                  <button type="button" onClick={() => onOpenLecture(item.lectureId)} aria-label={`Открыть лекцию ${item.title}`} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white/70 p-3 text-left transition hover:border-[#B99647]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B99647] dark:border-white/10 dark:bg-[#15221A]/60">
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium text-text dark:text-darktext">{item.title}</span>
                       <span className="mt-1 block truncate text-xs text-muted dark:text-darkmuted">{item.author} · {item.cycle}</span>
@@ -85,7 +85,7 @@ export function LearningDashboard({
           ) : (
             <div className="mt-3 rounded-2xl border border-dashed border-black/10 p-4 dark:border-white/10">
               <p className="text-sm leading-6 text-muted dark:text-darkmuted">История пока пуста. Откройте урок — он появится здесь.</p>
-              <button type="button" onClick={onOpenCatalog} className="mt-3 rounded-full bg-[#111820] px-4 py-2 text-sm font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8874A] dark:bg-[#F5F5F5] dark:text-[#111820]">Найти лекцию</button>
+              <button type="button" onClick={onOpenCatalog} className="mt-3 rounded-full bg-[#173D32] px-4 py-2 text-sm font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99647] dark:bg-[#F1EEE5] dark:text-[#173D32]">Найти лекцию</button>
             </div>
           )}
         </section>
@@ -96,15 +96,15 @@ export function LearningDashboard({
             <span className="text-xs text-muted dark:text-darkmuted">избранное и закладки</span>
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-black/5 bg-white/70 p-3 dark:border-white/10 dark:bg-[#101010]/60">
+            <div className="rounded-2xl border border-black/5 bg-white/70 p-3 dark:border-white/10 dark:bg-[#15221A]/60">
               <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-text dark:text-darktext">Избранное</span><span className="text-xs text-muted dark:text-darkmuted">{overview.favoriteCount}</span></div>
-              {savedResources.favorites.length ? <ul className="mt-2 space-y-1.5">{savedResources.favorites.slice(0, 3).map((item) => <li key={item.lectureId}><button type="button" onClick={() => onOpenLecture(item.lectureId)} className="block w-full truncate rounded-lg py-1 text-left text-xs text-muted hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8874A] dark:text-darkmuted dark:hover:text-darktext">{item.title}</button></li>)}</ul> : <p className="mt-2 text-xs leading-5 text-muted dark:text-darkmuted">Пока нет избранных лекций.</p>}
-              {overview.favoriteCount > 3 && <button type="button" onClick={onShowFavorites} className="mt-2 text-xs font-medium text-[#8C5B22] underline underline-offset-4 dark:text-[#F3B76B]">Все избранные</button>}
+              {savedResources.favorites.length ? <ul className="mt-2 space-y-1.5">{savedResources.favorites.slice(0, 3).map((item) => <li key={item.lectureId}><button type="button" onClick={() => onOpenLecture(item.lectureId)} className="block w-full truncate rounded-lg py-1 text-left text-xs text-muted hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B99647] dark:text-darkmuted dark:hover:text-darktext">{item.title}</button></li>)}</ul> : <p className="mt-2 text-xs leading-5 text-muted dark:text-darkmuted">Пока нет избранных лекций.</p>}
+              {overview.favoriteCount > 3 && <button type="button" onClick={onShowFavorites} className="mt-2 text-xs font-medium text-[#806639] underline underline-offset-4 dark:text-[#D9BC69]">Все избранные</button>}
             </div>
-            <div className="rounded-2xl border border-black/5 bg-white/70 p-3 dark:border-white/10 dark:bg-[#101010]/60">
+            <div className="rounded-2xl border border-black/5 bg-white/70 p-3 dark:border-white/10 dark:bg-[#15221A]/60">
               <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-text dark:text-darktext">Закладки и заметки</span><span className="text-xs text-muted dark:text-darkmuted">{overview.bookmarkCount}</span></div>
               {savedResources.bookmarks.length ? <ul className="mt-2 space-y-1.5">{savedResources.bookmarks.slice(0, 2).map((item) => <li key={item.id} className="rounded-lg py-1"><span className="block truncate text-xs text-text dark:text-darktext">{item.title} · {formatTime(item.time)}</span><span className="mt-0.5 block truncate text-[11px] text-muted dark:text-darkmuted">{item.notePreview || (item.hasHandwriting ? 'Рукописная заметка' : item.tags.length ? item.tags.map((tag) => `#${tag}`).join(' ') : 'Закладка без текста')}</span></li>)}</ul> : <p className="mt-2 text-xs leading-5 text-muted dark:text-darkmuted">Пока нет сохранённых фрагментов.</p>}
-              {overview.bookmarkCount > 0 && <button type="button" onClick={onShowBookmarks} className="mt-2 text-xs font-medium text-[#8C5B22] underline underline-offset-4 dark:text-[#F3B76B]">Открыть заметки</button>}
+              {overview.bookmarkCount > 0 && <button type="button" onClick={onShowBookmarks} className="mt-2 text-xs font-medium text-[#806639] underline underline-offset-4 dark:text-[#D9BC69]">Открыть заметки</button>}
             </div>
           </div>
         </section>

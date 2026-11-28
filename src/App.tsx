@@ -812,7 +812,7 @@ function App() {
     const popup = window.open('', '_blank', 'width=760,height=900');
     if (!popup) return;
     const rows = items.map((item) => `<article><h2>${escapeHtml(formatDuration(item.time))}</h2><div class="meta">Теги: ${escapeHtml((item.tags || []).join(', ') || '—')}</div>${renderHandwritingSvg(item.handwriting)}<p>${escapeHtml(item.note?.trim() || 'Без заметки')}</p></article>`).join('');
-    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${escapeHtml(lecture.title)} — закладки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#111820}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#9b6d32}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Закладки и заметки</h1><div>${escapeHtml(lecture.title)}</div><small>${escapeHtml(lecture.author)} · ${escapeHtml(lecture.cycle)}</small></header>${rows || '<p>Закладок пока нет.</p>'}</body></html>`);
+    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${escapeHtml(lecture.title)} — закладки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#173D32}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#98793B}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Закладки и заметки</h1><div>${escapeHtml(lecture.title)}</div><small>${escapeHtml(lecture.author)} · ${escapeHtml(lecture.cycle)}</small></header>${rows || '<p>Закладок пока нет.</p>'}</body></html>`);
     popup.document.close();
     popup.focus();
     window.setTimeout(() => popup.print(), 250);
@@ -838,7 +838,7 @@ function App() {
     const popup = window.open('', '_blank', 'width=760,height=900');
     if (!popup) return;
     const rows = entries.map(({ item, lecture }) => `<article><h2>${escapeHtml(lecture.title)}</h2><div class="meta">${escapeHtml(lecture.author)} · ${escapeHtml(formatDuration(item.time))} · Теги: ${escapeHtml((item.tags || []).join(', ') || '—')}</div>${renderHandwritingSvg(item.handwriting)}<p>${escapeHtml(item.note?.trim() || 'Без заметки')}</p></article>`).join('');
-    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>AL-FIRQA AN-NAJIYA — все заметки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#111820}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#9b6d32}.meta{font-size:13px;color:#66717d;margin-bottom:10px}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Все закладки и заметки</h1><div>AL-FIRQA AN-NAJIYA</div><small>Экспортировано: ${escapeHtml(new Date().toLocaleString('ru-RU'))}</small></header>${rows || '<p>Закладок пока нет.</p>'}</body></html>`);
+    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>AL-FIRQA AN-NAJIYA — все заметки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#173D32}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#98793B}.meta{font-size:13px;color:#66717d;margin-bottom:10px}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Все закладки и заметки</h1><div>AL-FIRQA AN-NAJIYA</div><small>Экспортировано: ${escapeHtml(new Date().toLocaleString('ru-RU'))}</small></header>${rows || '<p>Закладок пока нет.</p>'}</body></html>`);
     popup.document.close();
     popup.focus();
     window.setTimeout(() => popup.print(), 250);
@@ -1133,13 +1133,13 @@ function App() {
   const currentHashPath = window.location.hash.replace(/^#/, '').split('?')[0] || '/';
 
   return (
-    <div className="min-h-screen bg-background text-text transition-colors duration-300 dark:bg-darkbg dark:text-darktext">
+    <div className="min-h-screen bg-transparent text-text transition-colors duration-300 dark:bg-transparent dark:text-darktext">
       <div className="mx-auto max-w-[1440px] px-4 pb-[calc(20rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 lg:px-8 lg:pb-32">
-        {!isOnline && <div role="status" aria-live="polite" className="mb-3 rounded-2xl border border-[#B8874A]/30 bg-[#B8874A]/10 px-4 py-3 text-sm text-text dark:border-[#E0821E]/30 dark:bg-[#E0821E]/10 dark:text-darktext">Офлайн-режим: каталог, планы, локальные тексты и книга доступны из кэша. Аудио с внешнего сервера, сообщество и облачная синхронизация требуют подключения.</div>}
+        {!isOnline && <div role="status" aria-live="polite" className="mb-3 rounded-2xl border border-[#B99647]/30 bg-[#B99647]/10 px-4 py-3 text-sm text-text dark:border-[#D9BC69]/30 dark:bg-[#D9BC69]/10 dark:text-darktext">Офлайн-режим: каталог, планы, локальные тексты и книга доступны из кэша. Аудио с внешнего сервера, сообщество и облачная синхронизация требуют подключения.</div>}
         <header className="sticky top-3 z-40 mb-8">
-          <div className="mx-auto flex max-w-[1280px] items-center justify-between rounded-[28px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_8px_30px_rgba(17,24,32,0.06)] backdrop-blur-xl sm:rounded-full sm:px-4 sm:py-3 dark:border-white/10 dark:bg-[#101010]/85">
+          <div className="mx-auto flex max-w-[1280px] items-center justify-between rounded-[28px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_8px_30px_rgba(17,24,32,0.06)] backdrop-blur-xl sm:rounded-full sm:px-4 sm:py-3 dark:border-white/10 dark:bg-[#15221A]/85">
             <button className="flex items-center gap-2 sm:gap-3" onClick={() => navigate('/')}>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111820] p-1.5 sm:h-10 sm:w-10 dark:bg-[#F5F5F5]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#173D32] p-1.5 sm:h-10 sm:w-10 dark:bg-[#F1EEE5]">
                 <img src={`${import.meta.env.BASE_URL}logo-icon.png`} alt="" className="h-full w-full object-contain" />
               </div>
               <div className="text-left">
@@ -1175,7 +1175,7 @@ function App() {
             </nav>
 
             <div className="flex items-center gap-2">
-              <div className="hidden min-w-0 w-40 items-center gap-2 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-sm text-muted focus-within:ring-2 focus-within:ring-[#B8874A]/60 md:flex lg:w-48 xl:w-56 dark:border-white/10 dark:bg-[#161616] dark:text-darkmuted">
+              <div className="hidden min-w-0 w-40 items-center gap-2 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-sm text-muted focus-within:ring-2 focus-within:ring-[#B99647]/60 md:flex lg:w-48 xl:w-56 dark:border-white/10 dark:bg-[#1C2B23] dark:text-darkmuted">
                 <Search size={15} />
                 <input
                   value={search}
@@ -1190,7 +1190,7 @@ function App() {
               </div>
 
               <button
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white text-text transition hover:-translate-y-0.5 hover:shadow-sm dark:border-white/10 dark:bg-[#101010] dark:text-darktext"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white text-text transition hover:-translate-y-0.5 hover:shadow-sm dark:border-white/10 dark:bg-[#15221A] dark:text-darktext"
                 onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                 aria-label="Переключить тему"
               >
@@ -1198,7 +1198,7 @@ function App() {
               </button>
 
               <button
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white text-text transition hover:-translate-y-0.5 hover:shadow-sm dark:border-white/10 dark:bg-[#101010] dark:text-darktext"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white text-text transition hover:-translate-y-0.5 hover:shadow-sm dark:border-white/10 dark:bg-[#15221A] dark:text-darktext"
                 onClick={() => navigate('/library')}
                 aria-label="Избранное и библиотека"
               >
@@ -1212,7 +1212,7 @@ function App() {
           {renderRoute()}
         </Suspense>
 
-        <nav aria-label="Быстрая навигация" className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-6 gap-0.5 rounded-2xl border border-black/5 bg-white/90 p-1.5 shadow-[0_18px_60px_rgba(17,24,32,0.14)] backdrop-blur-xl sm:gap-1 sm:p-2 xl:hidden dark:border-white/10 dark:bg-[#101010]/90">
+        <nav aria-label="Быстрая навигация" className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-6 gap-0.5 rounded-2xl border border-black/5 bg-white/90 p-1.5 shadow-[0_18px_60px_rgba(17,24,32,0.14)] backdrop-blur-xl sm:gap-1 sm:p-2 xl:hidden dark:border-white/10 dark:bg-[#15221A]/90">
           {[
             { label: 'Главная', icon: <Sparkles size={16} />, path: '/' },
             { label: 'Лекции', icon: <BookOpenText size={16} />, path: '/catalog' },
@@ -1229,7 +1229,7 @@ function App() {
                 key={item.path}
                 onClick={() => navigate(item.path)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 text-center text-[9px] font-medium leading-tight transition sm:text-[10px] ${isActive ? 'bg-[#B8874A]/10 text-[#8C5B22] dark:bg-[#E0821E]/10 dark:text-[#F3B76B]' : 'text-muted hover:bg-black/5 hover:text-text dark:text-darkmuted dark:hover:bg-white/10 dark:hover:text-darktext'}`}
+                className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 text-center text-[9px] font-medium leading-tight transition sm:text-[10px] ${isActive ? 'bg-[#B99647]/10 text-[#806639] dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]' : 'text-muted hover:bg-black/5 hover:text-text dark:text-darkmuted dark:hover:bg-white/10 dark:hover:text-darktext'}`}
               >
                 {item.icon}<span>{item.label}</span>
               </button>
@@ -1342,34 +1342,35 @@ function HomePage() {
 
   return (
     <main className="space-y-10">
-      <section className="panel p-5 sm:p-9">
-        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#B8874A]/15 bg-[#B8874A]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#8C5B22] dark:border-[#E0821E]/20 dark:bg-[#E0821E]/10 dark:text-[#F3B76B]">
+      <section className="panel home-hero p-5 sm:p-9">
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#B99647]/15 bg-[#B99647]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#806639] dark:border-[#D9BC69]/20 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">
           <Sparkles size={14} />
           Архив лекций и знаний
         </div>
         <h1 className="font-display text-4xl leading-tight tracking-[-0.04em] text-text dark:text-darktext sm:text-6xl">
           Исламские лекции и учебные материалы
         </h1>
+        <p className="editorial-script" aria-label="Стремящийся к знанию">стремящийся к знанию</p>
         <p className="mt-5 max-w-2xl text-lg text-muted dark:text-darkmuted">
           Найдите отдельную лекцию, слушайте учебные циклы по порядку и открывайте книги с указанием источников.
         </p>
         <div className="mt-7 flex flex-wrap gap-3 text-sm text-muted dark:text-darkmuted">
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 dark:border-white/10 dark:bg-[#161616]"><BookOpenText size={16} />{bookCycles.length} циклов по книгам</div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 dark:border-white/10 dark:bg-[#161616]"><Headphones size={16} />{audioCycles.length} аудиоциклов</div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 dark:border-white/10 dark:bg-[#161616]"><BookOpenText size={16} />{totalLessons} уроков</div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 dark:border-white/10 dark:bg-[#1C2B23]"><BookOpenText size={16} />{bookCycles.length} циклов по книгам</div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 dark:border-white/10 dark:bg-[#1C2B23]"><Headphones size={16} />{audioCycles.length} аудиоциклов</div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 dark:border-white/10 dark:bg-[#1C2B23]"><BookOpenText size={16} />{totalLessons} уроков</div>
         </div>
         <div className="mt-8">
           <h2 className="font-display text-2xl tracking-[-0.03em] text-text dark:text-darktext">Начните здесь</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <a href="#/catalog" className="group rounded-2xl border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8874A] dark:border-white/10 dark:bg-[#101010]">
+            <a href="#/catalog" className="group rounded-2xl border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99647] dark:border-white/10 dark:bg-[#15221A]">
               <div className="flex items-center justify-between gap-3 font-medium text-text dark:text-darktext"><span>Найти лекцию</span><span aria-hidden="true" className="text-accent dark:text-darkaccent">→</span></div>
               <p className="mt-1 text-sm text-muted dark:text-darkmuted">По названию, шейху или теме</p>
             </a>
-            <a href="#/courses" className="group rounded-2xl border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8874A] dark:border-white/10 dark:bg-[#101010]">
+            <a href="#/courses" className="group rounded-2xl border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99647] dark:border-white/10 dark:bg-[#15221A]">
               <div className="flex items-center justify-between gap-3 font-medium text-text dark:text-darktext"><span>Учебные циклы</span><span aria-hidden="true" className="text-accent dark:text-darkaccent">→</span></div>
               <p className="mt-1 text-sm text-muted dark:text-darkmuted">Полные серии уроков по порядку</p>
             </a>
-            <a href="#/books" className="group rounded-2xl border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8874A] dark:border-white/10 dark:bg-[#101010]">
+            <a href="#/books" className="group rounded-2xl border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99647] dark:border-white/10 dark:bg-[#15221A]">
               <div className="flex items-center justify-between gap-3 font-medium text-text dark:text-darktext"><span>Книги и материалы</span><span aria-hidden="true" className="text-accent dark:text-darkaccent">→</span></div>
               <p className="mt-1 text-sm text-muted dark:text-darkmuted">Книги, доступные файлы и источники</p>
             </a>
@@ -1397,12 +1398,12 @@ function HomePage() {
                   <div className="text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">{book.author}</div>
                   <h3 className="mt-3 font-display text-2xl leading-tight text-text dark:text-darktext">{book.title}</h3>
                   <p className="mt-2 text-sm text-muted dark:text-darkmuted">{book.description}</p>
-                  <div className="mt-4 rounded-2xl border border-black/5 bg-[#F7F9FC] p-3 text-sm dark:border-white/10 dark:bg-[#161616]">
+                  <div className="mt-4 rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 text-sm dark:border-white/10 dark:bg-[#1C2B23]">
                     <div className="text-xs uppercase tracking-[0.1em] text-muted dark:text-darkmuted">Аудиоцикл</div>
                     <div className="mt-1 font-medium text-text dark:text-darktext">{cycle.title} · {cycle.totalLessons} уроков</div>
                   </div>
                   <div className="mt-5 flex flex-wrap gap-3">
-                    <button onClick={() => window.location.hash = `#/cycle/${cycle.id}`} className="rounded-full bg-[#111820] px-4 py-2.5 text-sm font-medium text-white dark:bg-[#F5F5F5] dark:text-[#111820]">Открыть цикл</button>
+                    <button onClick={() => window.location.hash = `#/cycle/${cycle.id}`} className="rounded-full bg-[#173D32] px-4 py-2.5 text-sm font-medium text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">Открыть цикл</button>
                     <a href={book.pdfUrl} target="_blank" rel="noreferrer" className="rounded-full border border-black/5 px-4 py-2.5 text-sm font-medium text-text dark:border-white/10 dark:text-darktext">PDF книги</a>
                   </div>
                 </div>
@@ -1475,19 +1476,19 @@ function CyclePage({ cycle, lectures, favorites, onToggleFavorite, onOpenLecture
           <p className="mt-4 max-w-3xl text-sm text-muted dark:text-darkmuted">{cycle.description}</p>
 
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            <div className="rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 dark:border-white/10 dark:bg-[#161616]">
+            <div className="rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 dark:border-white/10 dark:bg-[#1C2B23]">
               {cycle.totalLessons} уроков
             </div>
-            <div className="rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 dark:border-white/10 dark:bg-[#161616]">
+            <div className="rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 dark:border-white/10 dark:bg-[#1C2B23]">
               {cycle.totalDuration > 0 ? formatDuration(cycle.totalDuration) : 'Длительность не указана'}
             </div>
-            <div className="rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 dark:border-white/10 dark:bg-[#161616]">
+            <div className="rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 dark:border-white/10 dark:bg-[#1C2B23]">
               Прослушано: {listenedCount}/{cycle.totalLessons}
             </div>
           </div>
-          {cycle.sourceUrl && <a href={cycle.sourceUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#8C5B22] underline underline-offset-4 dark:text-[#F3B76B]">Исходная страница и текст лекций на abuyahya.net</a>}
-          {book && <a href={book.pdfUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full border border-[#B8874A]/30 bg-[#B8874A]/10 px-4 py-2 text-sm font-medium text-[#8C5B22] transition hover:-translate-y-0.5 dark:border-[#E0821E]/30 dark:bg-[#E0821E]/10 dark:text-[#F3B76B]">Открыть книгу PDF</a>}
-          {archive && <a href={archive.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#111820] px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-[#F5F5F5] dark:text-[#111820]"><Download size={16} /><span>Скачать весь цикл ZIP</span><span className="text-xs opacity-75">{archive.trackCount} MP3 · {archive.sizeLabel}</span></a>}
+          {cycle.sourceUrl && <a href={cycle.sourceUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#806639] underline underline-offset-4 dark:text-[#D9BC69]">Исходная страница и текст лекций на abuyahya.net</a>}
+          {book && <a href={book.pdfUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full border border-[#B99647]/30 bg-[#B99647]/10 px-4 py-2 text-sm font-medium text-[#806639] transition hover:-translate-y-0.5 dark:border-[#D9BC69]/30 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">Открыть книгу PDF</a>}
+          {archive && <a href={archive.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#173D32] px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-[#F1EEE5] dark:text-[#173D32]"><Download size={16} /><span>Скачать весь цикл ZIP</span><span className="text-xs opacity-75">{archive.trackCount} MP3 · {archive.sizeLabel}</span></a>}
         </div>
       </section>
 
@@ -1495,7 +1496,7 @@ function CyclePage({ cycle, lectures, favorites, onToggleFavorite, onOpenLecture
         {lectures.map((lecture, index) => (
           <div key={lecture.id} className="panel flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-4">
-              <div className="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#111820] text-sm font-semibold text-white dark:bg-[#F5F5F5] dark:text-[#111820]">
+              <div className="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#173D32] text-sm font-semibold text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">
                 {index + 1}
               </div>
               <div>
@@ -1521,10 +1522,10 @@ function CyclePage({ cycle, lectures, favorites, onToggleFavorite, onOpenLecture
             </div>
 
             <div className="flex items-center gap-3">
-              <button className="rounded-full border border-black/5 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-[#101010]" onClick={() => onToggleFavorite(lecture.id)}>
+              <button className="rounded-full border border-black/5 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-[#15221A]" onClick={() => onToggleFavorite(lecture.id)}>
                 {favorites.includes(lecture.id) ? 'В избранном' : 'В избранное'}
               </button>
-              <button onClick={() => onOpenLecture(lecture.id)} className="rounded-full bg-[#111820] px-4 py-2 text-sm text-white dark:bg-[#F5F5F5] dark:text-[#111820]">
+              <button onClick={() => onOpenLecture(lecture.id)} className="rounded-full bg-[#173D32] px-4 py-2 text-sm text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">
                 Открыть
               </button>
             </div>
@@ -1553,13 +1554,13 @@ function AuthorPage({ author, lectures, favorites, onToggleFavorite, onOpenLectu
         <p className="mt-4 max-w-3xl text-sm text-muted dark:text-darkmuted">{author.bio}</p>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <div className="rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-sm dark:border-white/10 dark:bg-[#161616]">
+          <div className="rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-sm dark:border-white/10 dark:bg-[#1C2B23]">
             {lectures.length} лекций
           </div>
-          <div className="rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-sm dark:border-white/10 dark:bg-[#161616]">
+          <div className="rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-sm dark:border-white/10 dark:bg-[#1C2B23]">
             {new Set(lectures.map((lecture) => lecture.cycle)).size} циклов
           </div>
-          <div className="rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-sm dark:border-white/10 dark:bg-[#161616]">
+          <div className="rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-sm dark:border-white/10 dark:bg-[#1C2B23]">
             {categories.length} категорий
           </div>
         </div>
@@ -1670,9 +1671,9 @@ function LibraryPage({ continueLectures, favoriteLectures, recentLectures, onOpe
         <div className="mt-2 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <h1 className="break-words font-display text-3xl leading-tight tracking-[-0.04em] text-text dark:text-darktext sm:text-4xl">Панель обучения</h1>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex min-h-11 w-fit items-center rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-xs text-muted dark:border-white/10 dark:bg-[#161616] dark:text-darkmuted">{dashboard.storage.label}</span>
+            <span className="inline-flex min-h-11 w-fit items-center rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs text-muted dark:border-white/10 dark:bg-[#1C2B23] dark:text-darkmuted">{dashboard.storage.label}</span>
             {!cloudEnabled && <span className="max-w-xs text-xs leading-5 text-muted dark:text-darkmuted">Данные остаются на этом устройстве; облачная синхронизация пока недоступна.</span>}
-            {authSession?.user.email ? <button onClick={onSignOut} className="inline-flex min-h-11 items-center rounded-full border border-black/5 px-3 py-2 text-xs text-muted dark:border-white/10 dark:text-darkmuted">Выйти</button> : <button onClick={onOpenAuth} disabled={!cloudEnabled} title={!cloudEnabled ? "Облачная синхронизация недоступна: Supabase не настроен." : undefined} className="inline-flex min-h-11 items-center rounded-full bg-[#111820] px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#F5F5F5] dark:text-[#111820]">Сохранить в облако</button>}
+            {authSession?.user.email ? <button onClick={onSignOut} className="inline-flex min-h-11 items-center rounded-full border border-black/5 px-3 py-2 text-xs text-muted dark:border-white/10 dark:text-darkmuted">Выйти</button> : <button onClick={onOpenAuth} disabled={!cloudEnabled} title={!cloudEnabled ? "Облачная синхронизация недоступна: Supabase не настроен." : undefined} className="inline-flex min-h-11 items-center rounded-full bg-[#173D32] px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#F1EEE5] dark:text-[#173D32]">Сохранить в облако</button>}
           </div>
         </div>
       </section>
@@ -1687,12 +1688,12 @@ function LibraryPage({ continueLectures, favoriteLectures, recentLectures, onOpe
             <p className="mt-2 text-xs leading-5 text-muted dark:text-darkmuted">Файл содержит личные заметки в незашифрованном виде — храните его приватно. Максимальный размер импорта: 5 MiB.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
-            <button type="button" onClick={onExportBackup} className="inline-flex min-h-11 items-center rounded-full bg-[#111820] px-4 py-2.5 text-sm text-white dark:bg-[#F5F5F5] dark:text-[#111820]">Скачать JSON</button>
+            <button type="button" onClick={onExportBackup} className="inline-flex min-h-11 items-center rounded-full bg-[#173D32] px-4 py-2.5 text-sm text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">Скачать JSON</button>
             <button type="button" onClick={() => backupFileRef.current?.click()} className="inline-flex min-h-11 items-center rounded-full border border-black/10 px-4 py-2.5 text-sm text-muted transition hover:bg-black/5 dark:border-white/10 dark:text-darkmuted dark:hover:bg-white/10">Восстановить JSON</button>
             <input ref={backupFileRef} type="file" accept=".json,application/json" aria-label="Выбрать файл резервной копии JSON" className="sr-only" onChange={async (event) => { const input = event.currentTarget; const file = input.files?.[0]; input.value = ''; if (file) await onImportBackup(file); }} />
           </div>
         </div>
-        {backupMessage && <p role="status" aria-live="polite" className="rounded-2xl bg-[#F7F9FC] p-3 text-sm leading-6 text-muted dark:bg-[#161616] dark:text-darkmuted">{backupMessage}</p>}
+        {backupMessage && <p role="status" aria-live="polite" className="rounded-2xl bg-[#F8F6EF] p-3 text-sm leading-6 text-muted dark:bg-[#1C2B23] dark:text-darkmuted">{backupMessage}</p>}
       </section>
 
       <section className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -1701,8 +1702,8 @@ function LibraryPage({ continueLectures, favoriteLectures, recentLectures, onOpe
       </section>
 
       <section id="library-bookmarks" className="panel p-5">
-        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_repeat(4,auto)]"><div className="flex min-w-0 items-center gap-2 rounded-2xl border border-black/5 bg-[#F7F9FC] px-4 py-3 focus-within:ring-2 focus-within:ring-[#B8874A]/60 dark:border-white/10 dark:bg-[#161616]"><Search size={16} className="text-muted dark:text-darkmuted" /><input value={librarySearch} onChange={(event) => setLibrarySearch(event.target.value)} placeholder="Найти в заметках и закладках…" aria-label="Поиск по сохранённым заметкам и закладкам" className="min-w-0 w-full bg-transparent text-sm text-text outline-none placeholder:text-muted dark:text-darktext dark:placeholder:text-darkmuted" /></div><select value={librarySearchType} onChange={(event) => setLibrarySearchType(event.target.value as LibrarySearchType)} aria-label="Тип сохранённой записи" className="w-full min-w-0 rounded-2xl border border-black/5 bg-[#F7F9FC] px-3 py-3 text-sm text-text outline-none dark:border-white/10 dark:bg-[#161616] dark:text-darktext"><option value="all">Все типы</option><option value="note">Только заметки</option><option value="bookmark">Только закладки</option></select><select value={librarySearchSort} onChange={(event) => setLibrarySearchSort(event.target.value as LibrarySearchSort)} aria-label="Сортировка сохранённых записей" className="w-full min-w-0 rounded-2xl border border-black/5 bg-[#F7F9FC] px-3 py-3 text-sm text-text outline-none dark:border-white/10 dark:bg-[#161616] dark:text-darktext"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select>{availableTags.length > 0 && <select value={selectedTag} onChange={(event) => setSelectedTag(event.target.value)} aria-label="Фильтр по тегу" className="w-full min-w-0 rounded-2xl border border-black/5 bg-[#F7F9FC] px-3 py-3 text-sm text-text outline-none dark:border-white/10 dark:bg-[#161616] dark:text-darktext"><option value="all">Все теги</option>{availableTags.map((tag) => <option key={tag} value={tag}>#{tag}</option>)}</select>}</div>
-        {(normalizedSearch || librarySearchType !== 'all' || selectedTag !== 'all') && <div className="mt-4 space-y-3"><div role="status" aria-live="polite" className="text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Найдено: {matchingBookmarks.length} · {librarySearchType === 'all' ? 'все типы' : librarySearchType === 'note' ? 'заметки' : 'закладки'}{selectedTag !== 'all' ? ` · #${selectedTag}` : ''}</div>{matchingBookmarks.length ? matchingBookmarks.map(({ item, lecture }) => <button key={item.id} onClick={() => onOpenLecture(lecture.id)} className="block w-full rounded-2xl border border-black/5 bg-[#F7F9FC] p-4 text-left transition hover:border-[#B8874A]/40 dark:border-white/10 dark:bg-[#161616]"><div className="flex items-center justify-between gap-3"><div className="font-medium text-text dark:text-darktext"><HighlightedText text={lecture.title} query={librarySearch} /></div><span className="shrink-0 text-right text-sm text-[#9B6D32] dark:text-[#E0821E]"><span className="block">{formatDuration(item.time)}</span><span className="text-[10px] uppercase tracking-[0.1em] text-muted dark:text-darkmuted">{item.handwriting?.length ? 'Рисунок от руки' : item.note?.trim() ? 'Заметка' : 'Закладка'}</span></span></div><div className="mt-1 text-xs text-muted dark:text-darkmuted"><HighlightedText text={lecture.author} query={librarySearch} /></div>{item.note && <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted dark:text-darkmuted"><HighlightedText text={item.note} query={librarySearch} /></p>}<HandwritingPreview strokes={item.handwriting} />{!!item.tags?.length && <div className="mt-3 flex flex-wrap gap-1.5">{item.tags.map((tag) => <span key={tag} className="rounded-full bg-[#B8874A]/10 px-2 py-1 text-[11px] text-[#8A612E] dark:bg-[#E0821E]/10 dark:text-[#E5A35B]">#{tag}</span>)}</div>}</button>) : <div className="rounded-2xl bg-[#F7F9FC] p-4 dark:bg-[#161616]"><p className="text-sm text-muted dark:text-darkmuted">Сохранённых записей, соответствующих этим условиям, нет. Измените запрос или сбросьте фильтры.</p><button type="button" onClick={() => { setLibrarySearch(''); setLibrarySearchType('all'); setSelectedTag('all'); }} className="mt-3 rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-text hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8874A] dark:border-white/10 dark:text-darktext dark:hover:bg-white/10">Сбросить поиск и фильтры</button></div>}</div>}
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_repeat(4,auto)]"><div className="flex min-w-0 items-center gap-2 rounded-2xl border border-black/5 bg-[#F8F6EF] px-4 py-3 focus-within:ring-2 focus-within:ring-[#B99647]/60 dark:border-white/10 dark:bg-[#1C2B23]"><Search size={16} className="text-muted dark:text-darkmuted" /><input value={librarySearch} onChange={(event) => setLibrarySearch(event.target.value)} placeholder="Найти в заметках и закладках…" aria-label="Поиск по сохранённым заметкам и закладкам" className="min-w-0 w-full bg-transparent text-sm text-text outline-none placeholder:text-muted dark:text-darktext dark:placeholder:text-darkmuted" /></div><select value={librarySearchType} onChange={(event) => setLibrarySearchType(event.target.value as LibrarySearchType)} aria-label="Тип сохранённой записи" className="w-full min-w-0 rounded-2xl border border-black/5 bg-[#F8F6EF] px-3 py-3 text-sm text-text outline-none dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext"><option value="all">Все типы</option><option value="note">Только заметки</option><option value="bookmark">Только закладки</option></select><select value={librarySearchSort} onChange={(event) => setLibrarySearchSort(event.target.value as LibrarySearchSort)} aria-label="Сортировка сохранённых записей" className="w-full min-w-0 rounded-2xl border border-black/5 bg-[#F8F6EF] px-3 py-3 text-sm text-text outline-none dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select>{availableTags.length > 0 && <select value={selectedTag} onChange={(event) => setSelectedTag(event.target.value)} aria-label="Фильтр по тегу" className="w-full min-w-0 rounded-2xl border border-black/5 bg-[#F8F6EF] px-3 py-3 text-sm text-text outline-none dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext"><option value="all">Все теги</option>{availableTags.map((tag) => <option key={tag} value={tag}>#{tag}</option>)}</select>}</div>
+        {(normalizedSearch || librarySearchType !== 'all' || selectedTag !== 'all') && <div className="mt-4 space-y-3"><div role="status" aria-live="polite" className="text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Найдено: {matchingBookmarks.length} · {librarySearchType === 'all' ? 'все типы' : librarySearchType === 'note' ? 'заметки' : 'закладки'}{selectedTag !== 'all' ? ` · #${selectedTag}` : ''}</div>{matchingBookmarks.length ? matchingBookmarks.map(({ item, lecture }) => <button key={item.id} onClick={() => onOpenLecture(lecture.id)} className="block w-full rounded-2xl border border-black/5 bg-[#F8F6EF] p-4 text-left transition hover:border-[#B99647]/40 dark:border-white/10 dark:bg-[#1C2B23]"><div className="flex items-center justify-between gap-3"><div className="font-medium text-text dark:text-darktext"><HighlightedText text={lecture.title} query={librarySearch} /></div><span className="shrink-0 text-right text-sm text-[#98793B] dark:text-[#D9BC69]"><span className="block">{formatDuration(item.time)}</span><span className="text-[10px] uppercase tracking-[0.1em] text-muted dark:text-darkmuted">{item.handwriting?.length ? 'Рисунок от руки' : item.note?.trim() ? 'Заметка' : 'Закладка'}</span></span></div><div className="mt-1 text-xs text-muted dark:text-darkmuted"><HighlightedText text={lecture.author} query={librarySearch} /></div>{item.note && <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted dark:text-darkmuted"><HighlightedText text={item.note} query={librarySearch} /></p>}<HandwritingPreview strokes={item.handwriting} />{!!item.tags?.length && <div className="mt-3 flex flex-wrap gap-1.5">{item.tags.map((tag) => <span key={tag} className="rounded-full bg-[#B99647]/10 px-2 py-1 text-[11px] text-[#866D36] dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">#{tag}</span>)}</div>}</button>) : <div className="rounded-2xl bg-[#F8F6EF] p-4 dark:bg-[#1C2B23]"><p className="text-sm text-muted dark:text-darkmuted">Сохранённых записей, соответствующих этим условиям, нет. Измените запрос или сбросьте фильтры.</p><button type="button" onClick={() => { setLibrarySearch(''); setLibrarySearchType('all'); setSelectedTag('all'); }} className="mt-3 rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-text hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B99647] dark:border-white/10 dark:text-darktext dark:hover:bg-white/10">Сбросить поиск и фильтры</button></div>}</div>}
         {bookmarks.length === 0 && !normalizedSearch && librarySearchType === 'all' && selectedTag === 'all' && <div className="mt-4"><LibraryEmptyState message="Здесь появятся ваши заметки и закладки по времени. Откройте лекцию и сохраните нужный фрагмент." onOpenCatalog={onOpenCatalog} /></div>}
       </section>
 
@@ -1752,7 +1753,7 @@ function LibraryEmptyState({ message, onOpenCatalog }: { message: string; onOpen
   return (
     <div className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
       <p className="max-w-2xl text-sm leading-6 text-muted dark:text-darkmuted">{message}</p>
-      <button type="button" onClick={onOpenCatalog} className="shrink-0 rounded-full bg-[#111820] px-4 py-2.5 text-sm font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8874A] dark:bg-[#F5F5F5] dark:text-[#111820]">Найти лекцию</button>
+      <button type="button" onClick={onOpenCatalog} className="shrink-0 rounded-full bg-[#173D32] px-4 py-2.5 text-sm font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99647] dark:bg-[#F1EEE5] dark:text-[#173D32]">Найти лекцию</button>
     </div>
   );
 }
@@ -1782,8 +1783,8 @@ function LectureCard({ lecture, onOpen, isFavorite, onToggleFavorite, progress, 
                 <h3 className="mt-2 break-words font-display text-2xl leading-tight text-text dark:text-darktext"><button type="button" onClick={onOpen} className="text-left"><HighlightedText text={getLectureTopicTitle(lecture)} query={highlightQuery || ''} /></button></h3>
           </div>
 
-          <button type="button" className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-sm dark:border-white/10 dark:bg-[#101010]" onClick={onToggleFavorite} aria-label={isFavorite ? `Убрать из избранного: ${lecture.title}` : `Добавить в избранное: ${lecture.title}`}>
-            <Heart size={15} fill={isFavorite ? '#B8874A' : 'none'} className={isFavorite ? 'text-[#B8874A]' : 'text-muted dark:text-darkmuted'} />
+          <button type="button" className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-sm dark:border-white/10 dark:bg-[#15221A]" onClick={onToggleFavorite} aria-label={isFavorite ? `Убрать из избранного: ${lecture.title}` : `Добавить в избранное: ${lecture.title}`}>
+            <Heart size={15} fill={isFavorite ? '#B99647' : 'none'} className={isFavorite ? 'text-[#B99647]' : 'text-muted dark:text-darkmuted'} />
           </button>
         </div>
 
@@ -1805,15 +1806,15 @@ function LectureCard({ lecture, onOpen, isFavorite, onToggleFavorite, progress, 
               <span>Прогресс</span>
               <span>{Math.round((progress / lecture.duration) * 100)}%</span>
             </div>
-            <div role="progressbar" aria-label={`Прогресс прослушивания: ${lecture.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round((progress / lecture.duration) * 100))} className="h-2 overflow-hidden rounded-full bg-[#E6EBF2] dark:bg-[#202020]">
-              <div className="h-full rounded-full bg-[#B8874A] dark:bg-[#E0821E]" style={{ width: `${Math.min(100, (progress / lecture.duration) * 100)}%` }} />
+            <div role="progressbar" aria-label={`Прогресс прослушивания: ${lecture.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round((progress / lecture.duration) * 100))} className="h-2 overflow-hidden rounded-full bg-[#E6E0D3] dark:bg-[#27352D]">
+              <div className="h-full rounded-full bg-[#B99647] dark:bg-[#D9BC69]" style={{ width: `${Math.min(100, (progress / lecture.duration) * 100)}%` }} />
             </div>
           </div>
         )}
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-muted dark:text-darkmuted">{lecture.date}</span>
-          <button type="button" onClick={onOpen} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#111820] px-4 py-2 text-sm text-white dark:bg-[#F5F5F5] dark:text-[#111820]">
+          <button type="button" onClick={onOpen} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173D32] px-4 py-2 text-sm text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">
             Открыть <ChevronRight size={15} />
           </button>
         </div>
@@ -1848,7 +1849,7 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
   if (collapsed) {
     return (
       <div className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-3 z-50 xl:bottom-3 xl:right-5">
-        <button onClick={() => setCollapsed(false)} aria-label="Показать аудиоплеер" title="Показать аудиоплеер" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/5 bg-white/95 px-4 py-3 text-sm font-medium text-text shadow-[0_12px_40px_rgba(17,24,32,0.2)] backdrop-blur-xl transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#101010]/95 dark:text-darktext">
+        <button onClick={() => setCollapsed(false)} aria-label="Показать аудиоплеер" title="Показать аудиоплеер" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/5 bg-white/95 px-4 py-3 text-sm font-medium text-text shadow-[0_12px_40px_rgba(17,24,32,0.2)] backdrop-blur-xl transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#15221A]/95 dark:text-darktext">
           <ChevronUp size={17} aria-hidden="true" />
           Плеер
         </button>
@@ -1883,10 +1884,10 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
       }}
       onTouchCancel={() => { touchStart.current = null; }}
     >
-      <div className="mx-auto max-w-[1360px] rounded-[28px] border border-black/5 bg-white/90 p-3 shadow-[0_18px_60px_rgba(17,24,32,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#101010]/90">
+      <div className="mx-auto max-w-[1360px] rounded-[28px] border border-black/5 bg-white/90 p-3 shadow-[0_18px_60px_rgba(17,24,32,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#15221A]/90">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#111820] text-white dark:bg-[#F5F5F5] dark:text-[#111820]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">
               <div className="flex h-5 items-end gap-0.5" aria-label={isPlaying ? 'Воспроизведение' : 'Пауза'} role="img">
                 {[3, 7, 11, 6, 14, 9, 5, 12].map((height, index) => (
                   <span key={index} className={`wave-bar w-0.5 rounded-full bg-current ${isPlaying ? 'wave-bar-active' : ''}`} style={{ height: `${height}px`, animationDelay: `${index * 80}ms` }} />
@@ -1897,7 +1898,7 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
               <div className="truncate text-sm font-medium text-text dark:text-darktext">{lecture.title}</div>
               <div className="flex items-center gap-2 truncate text-xs text-muted dark:text-darkmuted"><span>{lecture.author}</span><span aria-live="polite">{audioStatus === 'loading' ? 'Загрузка аудио…' : audioStatus === 'error' ? 'Ошибка загрузки' : isPlaying ? 'Воспроизводится' : 'Пауза'}</span></div>
             </div>
-            <button onClick={() => setCollapsed(true)} aria-label="Свернуть аудиоплеер" title="Свернуть аудиоплеер" className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/5 bg-[#F7F9FC] text-text transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#161616] dark:text-darktext">
+            <button onClick={() => setCollapsed(true)} aria-label="Свернуть аудиоплеер" title="Свернуть аудиоплеер" className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/5 bg-[#F8F6EF] text-text transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">
               <ChevronDown size={17} aria-hidden="true" />
             </button>
           </div>
@@ -1913,30 +1914,30 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
               <span>{formatDuration(currentTime)}</span>
               <span>{formatDuration(duration)}</span>
             </div>
-            <input type="range" aria-label={`Позиция воспроизведения: ${lecture.title}`} min={0} max={duration || 1} value={currentTime} onChange={(e) => onSeek(Number(e.target.value))} className="w-full accent-[#B8874A] dark:accent-[#E0821E]" />
+            <input type="range" aria-label={`Позиция воспроизведения: ${lecture.title}`} min={0} max={duration || 1} value={currentTime} onChange={(e) => onSeek(Number(e.target.value))} className="w-full accent-[#B99647] dark:accent-[#D9BC69]" />
           </div>
 
           <div className="flex flex-col gap-2 xl:flex-row xl:flex-wrap xl:items-center xl:justify-end">
             <div className="flex flex-wrap items-center justify-center gap-2 xl:justify-end">
-              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, -10))} aria-label="Перемотать назад на 10 секунд" title="Назад на 10 секунд" className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border border-black/5 bg-[#F7F9FC] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#161616] dark:text-darktext">−10с</button>
+              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, -10))} aria-label="Перемотать назад на 10 секунд" title="Назад на 10 секунд" className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border border-black/5 bg-[#F8F6EF] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">−10с</button>
               <button onClick={onPrev} aria-label="Предыдущая лекция" className="icon-button min-h-11 min-w-11"><SkipBack size={16} /></button>
-              <button onClick={onTogglePlay} aria-label={isPlaying ? 'Пауза' : 'Воспроизвести'} aria-pressed={isPlaying} className="icon-button min-h-11 min-w-11 bg-[#111820] text-white dark:bg-[#F5F5F5] dark:text-[#111820]">{isPlaying ? <Pause size={16} /> : <Play size={16} />}</button>
+              <button onClick={onTogglePlay} aria-label={isPlaying ? 'Пауза' : 'Воспроизвести'} aria-pressed={isPlaying} className="icon-button min-h-11 min-w-11 bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">{isPlaying ? <Pause size={16} /> : <Play size={16} />}</button>
               <button onClick={onNext} aria-label="Следующая лекция" className="icon-button min-h-11 min-w-11"><SkipForward size={16} /></button>
-              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, 10))} aria-label="Перемотать вперёд на 10 секунд" title="Вперёд на 10 секунд" className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border border-black/5 bg-[#F7F9FC] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#161616] dark:text-darktext">+10с</button>
+              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, 10))} aria-label="Перемотать вперёд на 10 секунд" title="Вперёд на 10 секунд" className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border border-black/5 bg-[#F8F6EF] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">+10с</button>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 xl:justify-end">
-              <label className="flex min-h-11 items-center gap-1 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#161616]" title="Громкость">
+              <label className="flex min-h-11 items-center gap-1 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]" title="Громкость">
                 <Volume2 size={13} aria-hidden="true" />
-                <input aria-label="Громкость" type="range" min="0" max="1" step="0.05" value={volume} onChange={(e) => setVolume(Number(e.target.value))} className="w-16 accent-[#B8874A] dark:accent-[#E0821E]" />
+                <input aria-label="Громкость" type="range" min="0" max="1" step="0.05" value={volume} onChange={(e) => setVolume(Number(e.target.value))} className="w-16 accent-[#B99647] dark:accent-[#D9BC69]" />
               </label>
 
-              <select aria-label="Скорость воспроизведения" value={rate} onChange={(e) => setRate(Number(e.target.value))} className="min-h-11 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#161616]">
+              <select aria-label="Скорость воспроизведения" value={rate} onChange={(e) => setRate(Number(e.target.value))} className="min-h-11 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]">
                 {[0.5, 0.75, 1, 1.25, 1.5, 2].map((value) => (
                   <option key={value} value={value}>{value}x</option>
                 ))}
               </select>
 
-              <select aria-label="Таймер сна" value={sleepMinutes} onChange={(e) => setSleepMinutes(Number(e.target.value))} className="min-h-11 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#161616]">
+              <select aria-label="Таймер сна" value={sleepMinutes} onChange={(e) => setSleepMinutes(Number(e.target.value))} className="min-h-11 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]">
                 <option value={0}>Без таймера</option>
                 <option value={15}>15 мин</option>
                 <option value={30}>30 мин</option>
@@ -1969,7 +1970,7 @@ function ResourcePage({ resource, onOpenCatalog, onOpenCourses, onOpenBooks, onO
       <section className="panel flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
         <div><div className="text-sm font-medium text-text dark:text-darktext">{resource === 'texts' ? 'Как открыть текст урока' : resource === 'dictionary' ? 'Где искать связанные термины' : 'Раздел ещё не опубликован'}</div><p className="mt-2 max-w-2xl text-sm leading-6 text-muted dark:text-darkmuted">{item.note}</p></div>
         <div className="flex shrink-0 flex-wrap gap-2">
-          {resource === 'texts' ? <><button type="button" onClick={onOpenCourses} className="rounded-full bg-[#111820] px-5 py-3 text-sm font-medium text-white dark:bg-[#F5F5F5] dark:text-[#111820]">Открыть учебные циклы</button><button type="button" onClick={onOpenBooks} className="rounded-full border border-black/10 px-5 py-3 text-sm text-text dark:border-white/10 dark:text-darktext">Книги</button></> : resource === 'dictionary' ? <><button type="button" onClick={onOpenKnowledge} className="rounded-full bg-[#111820] px-5 py-3 text-sm font-medium text-white dark:bg-[#F5F5F5] dark:text-[#111820]">Открыть карту знаний</button><button type="button" onClick={onOpenCatalog} className="rounded-full border border-black/10 px-5 py-3 text-sm text-text dark:border-white/10 dark:text-darktext">К лекциям</button></> : <button type="button" onClick={onOpenCatalog} className="rounded-full bg-[#111820] px-5 py-3 text-sm font-medium text-white dark:bg-[#F5F5F5] dark:text-[#111820]">Слушать лекции</button>}
+          {resource === 'texts' ? <><button type="button" onClick={onOpenCourses} className="rounded-full bg-[#173D32] px-5 py-3 text-sm font-medium text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">Открыть учебные циклы</button><button type="button" onClick={onOpenBooks} className="rounded-full border border-black/10 px-5 py-3 text-sm text-text dark:border-white/10 dark:text-darktext">Книги</button></> : resource === 'dictionary' ? <><button type="button" onClick={onOpenKnowledge} className="rounded-full bg-[#173D32] px-5 py-3 text-sm font-medium text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">Открыть карту знаний</button><button type="button" onClick={onOpenCatalog} className="rounded-full border border-black/10 px-5 py-3 text-sm text-text dark:border-white/10 dark:text-darktext">К лекциям</button></> : <button type="button" onClick={onOpenCatalog} className="rounded-full bg-[#173D32] px-5 py-3 text-sm font-medium text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">Слушать лекции</button>}
         </div>
       </section>
     </main>
@@ -2019,12 +2020,12 @@ function AuthDialog({ email, setEmail, busy, message, onSubmit, onClose }: { ema
   }, []);
 
   return (
-    <div ref={dialogRef} className="fixed inset-0 z-[60] flex items-center justify-center bg-[#111820]/35 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-description">
-      <div className="w-full max-w-md rounded-[28px] border border-black/5 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#101010]">
+    <div ref={dialogRef} className="fixed inset-0 z-[60] flex items-center justify-center bg-[#173D32]/35 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-description">
+      <div className="w-full max-w-md rounded-[28px] border border-black/5 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#15221A]">
         <div className="flex items-start justify-between gap-4"><div><div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Постоянный доступ</div><h2 id="auth-title" className="mt-2 font-display text-3xl text-text dark:text-darktext">Сохранить библиотеку</h2></div><button type="button" onClick={onClose} aria-label="Закрыть диалог" className="text-2xl text-muted dark:text-darkmuted">×</button></div>
         <p id="auth-description" className="mt-4 text-sm leading-6 text-muted dark:text-darkmuted">Укажите email — мы отправим безопасную ссылку входа. Избранное и история сохранятся в постоянном аккаунте.</p>
-        <form onSubmit={(event) => { event.preventDefault(); onSubmit(); }} className="mt-5 space-y-3"><label className="block text-sm font-medium text-text dark:text-darktext">Email<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="mt-2 w-full rounded-2xl border border-black/10 bg-[#F7F9FC] px-4 py-3 outline-none dark:border-white/10 dark:bg-[#161616] dark:text-darktext" /></label><button type="submit" disabled={busy} className="w-full rounded-full bg-[#111820] px-4 py-3 text-sm font-medium text-white disabled:opacity-50 dark:bg-[#F5F5F5] dark:text-[#111820]">{busy ? 'Отправляем…' : 'Отправить ссылку входа'}</button></form>
-        {message && <p role="status" aria-live="polite" className="mt-4 rounded-2xl bg-[#F7F9FC] p-3 text-sm leading-6 text-muted dark:bg-[#161616] dark:text-darkmuted">{message}</p>}
+        <form onSubmit={(event) => { event.preventDefault(); onSubmit(); }} className="mt-5 space-y-3"><label className="block text-sm font-medium text-text dark:text-darktext">Email<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="mt-2 w-full rounded-2xl border border-black/10 bg-[#F8F6EF] px-4 py-3 outline-none dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext" /></label><button type="submit" disabled={busy} className="w-full rounded-full bg-[#173D32] px-4 py-3 text-sm font-medium text-white disabled:opacity-50 dark:bg-[#F1EEE5] dark:text-[#173D32]">{busy ? 'Отправляем…' : 'Отправить ссылку входа'}</button></form>
+        {message && <p role="status" aria-live="polite" className="mt-4 rounded-2xl bg-[#F8F6EF] p-3 text-sm leading-6 text-muted dark:bg-[#1C2B23] dark:text-darkmuted">{message}</p>}
       </div>
     </div>
   );
@@ -2054,7 +2055,7 @@ function AboutPage() {
         <h2 className="font-display text-3xl tracking-[-0.04em] text-text dark:text-darktext">Что появится дальше</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {['Структурированные конспекты после получения расшифровок', 'Новые книги и тексты — после проверки источника и условий правообладателя', 'Синхронизация заметок и прогресса после подключения Supabase', 'Редакторская проверка AI-черновиков до публикации'].map((item) => (
-            <div key={item} className="rounded-2xl border border-black/5 bg-[#F7F9FC] p-4 text-sm leading-6 text-muted dark:border-white/10 dark:bg-[#161616] dark:text-darkmuted">{item}</div>
+            <div key={item} className="rounded-2xl border border-black/5 bg-[#F8F6EF] p-4 text-sm leading-6 text-muted dark:border-white/10 dark:bg-[#1C2B23] dark:text-darkmuted">{item}</div>
           ))}
         </div>
       </section>
@@ -2066,7 +2067,7 @@ function EmptyState({ title, actionLabel, onAction }: { title: string; actionLab
   return (
     <div className="panel p-10 text-center">
       <div className="font-display text-3xl text-text dark:text-darktext">{title}</div>
-      <button onClick={onAction} className="mt-4 rounded-full bg-[#111820] px-5 py-3 text-sm text-white dark:bg-[#F5F5F5] dark:text-[#111820]">
+      <button onClick={onAction} className="mt-4 rounded-full bg-[#173D32] px-5 py-3 text-sm text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">
         {actionLabel}
       </button>
     </div>

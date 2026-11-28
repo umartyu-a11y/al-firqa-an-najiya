@@ -3,7 +3,7 @@ import { lectureNotesById, type LectureNote, type LectureNoteEvidence } from './
 function EvidenceEntry({ item }: { item: LectureNoteEvidence }) {
   return (
     <details id={item.id} className="border-t border-black/5 py-4 first:border-t-0 dark:border-white/10">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 text-sm text-text outline-none focus-visible:ring-2 focus-visible:ring-[#B8874A] dark:text-darktext">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 text-sm text-text outline-none focus-visible:ring-2 focus-visible:ring-[#B99647] dark:text-darktext">
         <span className="font-medium">{item.reference} <span className="font-normal text-muted dark:text-darkmuted">· {item.title}</span></span>
         <span className="text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">{item.kind === 'quran' ? 'Коран' : 'Хадис'} · раскрыть</span>
       </summary>
@@ -22,9 +22,9 @@ function EvidenceEntry({ item }: { item: LectureNoteEvidence }) {
             {item.translationStatus && <p className="mt-1 text-xs leading-5 text-muted dark:text-darkmuted">{item.translationStatus}</p>}
           </div>
         )}
-        {item.grading && <p className="border-l-2 border-[#B8874A]/50 pl-3 text-xs leading-6 text-muted dark:border-[#E0821E]/50 dark:text-darkmuted">Оценка / атрибуция: {item.grading}</p>}
-        {item.editorialNote && <p className="border-l-2 border-[#B8874A]/50 pl-3 text-xs leading-6 text-muted dark:border-[#E0821E]/50 dark:text-darkmuted">Редакционное примечание: {item.editorialNote}</p>}
-        <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm underline decoration-[#B8874A]/50 underline-offset-4 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8874A]">Открыть первоисточник</a>
+        {item.grading && <p className="border-l-2 border-[#B99647]/50 pl-3 text-xs leading-6 text-muted dark:border-[#D9BC69]/50 dark:text-darkmuted">Оценка / атрибуция: {item.grading}</p>}
+        {item.editorialNote && <p className="border-l-2 border-[#B99647]/50 pl-3 text-xs leading-6 text-muted dark:border-[#D9BC69]/50 dark:text-darkmuted">Редакционное примечание: {item.editorialNote}</p>}
+        <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm underline decoration-[#B99647]/50 underline-offset-4 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99647]">Открыть первоисточник</a>
       </div>
     </details>
   );
@@ -72,7 +72,7 @@ function NoteContent({ note, onSeek }: { note: LectureNote; onSeek: (seconds: nu
           {note.sections.map((section) => (
             <div key={section.heading} className="flex items-start gap-2 border-t border-black/5 py-3 first:border-t-0 dark:border-white/10">
               <details className="min-w-0 flex-1">
-                <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center justify-between gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#B8874A]">
+                <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center justify-between gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#B99647]">
                   <span className="font-medium text-text dark:text-darktext">{section.heading}</span>
                   <span className="text-xs text-muted dark:text-darkmuted">{section.timestamp}</span>
                 </summary>
@@ -81,16 +81,16 @@ function NoteContent({ note, onSeek }: { note: LectureNote; onSeek: (seconds: nu
                   {!!section.points?.length && <ul className="list-disc space-y-2 pl-5 text-muted dark:text-darkmuted">{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}
                   <div className="border-t border-black/5 pt-3 text-xs leading-6 text-muted dark:border-white/10 dark:text-darkmuted">
                     <span className="mr-2">Основа:</span>
-                    <a href={note.audioSourceUrl} target="_blank" rel="noreferrer" className="mr-2 underline decoration-[#B8874A]/50 underline-offset-4">аудиозапись, {section.timestamp}</a>
+                    <a href={note.audioSourceUrl} target="_blank" rel="noreferrer" className="mr-2 underline decoration-[#B99647]/50 underline-offset-4">аудиозапись, {section.timestamp}</a>
                     {section.evidenceIds.map((id, index) => {
                       const source = note.evidence.find((item) => item.id === id);
                       if (!source) return null;
-                      return <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="mr-2 min-h-11 underline decoration-[#B8874A]/50 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8874A]">{index === 0 ? 'Доводы: ' : ''}{source.reference}</button>;
+                      return <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="mr-2 min-h-11 underline decoration-[#B99647]/50 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B99647]">{index === 0 ? 'Доводы: ' : ''}{source.reference}</button>;
                     })}
                   </div>
                 </div>
               </details>
-              <button type="button" onClick={() => onSeek(section.startSeconds)} aria-label={`Перейти к ${section.timestamp}: ${section.heading}`} className="min-h-11 shrink-0 rounded-full px-3 text-xs text-muted underline decoration-[#B8874A]/50 underline-offset-4 hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8874A] dark:text-darkmuted dark:hover:text-darktext">Слушать</button>
+              <button type="button" onClick={() => onSeek(section.startSeconds)} aria-label={`Перейти к ${section.timestamp}: ${section.heading}`} className="min-h-11 shrink-0 rounded-full px-3 text-xs text-muted underline decoration-[#B99647]/50 underline-offset-4 hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B99647] dark:text-darkmuted dark:hover:text-darktext">Слушать</button>
             </div>
           ))}
         </div>
@@ -107,7 +107,7 @@ function NoteContent({ note, onSeek }: { note: LectureNote; onSeek: (seconds: nu
       <div className="mt-7 grid gap-6 border-t border-black/5 pt-5 dark:border-white/10 lg:grid-cols-2">
         <div>
           <h3 className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Итоги</h3>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-text dark:text-darktext">{note.conclusions.map((item) => <li key={item} className="border-l border-[#B8874A]/40 pl-3">{item}</li>)}</ul>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-text dark:text-darktext">{note.conclusions.map((item) => <li key={item} className="border-l border-[#B99647]/40 pl-3">{item}</li>)}</ul>
         </div>
         <div>
           <h3 className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Редакторские замечания</h3>
@@ -119,8 +119,8 @@ function NoteContent({ note, onSeek }: { note: LectureNote; onSeek: (seconds: nu
         <h3 className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Связанные материалы</h3>
         <div className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {note.relatedMaterials.map((material) => (
-            <a key={material.url} href={material.url} target="_blank" rel="noreferrer" className="group block min-h-11 text-sm text-text outline-none focus-visible:ring-2 focus-visible:ring-[#B8874A] dark:text-darktext">
-              <span className="underline decoration-[#B8874A]/50 underline-offset-4 group-hover:decoration-current">{material.label}</span>
+            <a key={material.url} href={material.url} target="_blank" rel="noreferrer" className="group block min-h-11 text-sm text-text outline-none focus-visible:ring-2 focus-visible:ring-[#B99647] dark:text-darktext">
+              <span className="underline decoration-[#B99647]/50 underline-offset-4 group-hover:decoration-current">{material.label}</span>
               <span className="mt-1 block text-xs leading-5 text-muted dark:text-darkmuted">{material.description}</span>
             </a>
           ))}
@@ -151,13 +151,13 @@ export function LectureNotes({ lectureId, onSeek }: { lectureId: string; onSeek:
           <h2 id="lecture-notes-heading" className="mt-2 font-display text-3xl tracking-[-0.04em] text-text dark:text-darktext">{note.title}</h2>
           <p className="mt-2 text-sm text-muted dark:text-darkmuted">{note.author}</p>
         </div>
-        <span className="inline-flex w-fit items-center rounded-full border border-[#B8874A]/30 px-3 py-1.5 text-xs text-muted dark:border-[#E0821E]/30 dark:text-darkmuted">
+        <span className="inline-flex w-fit items-center rounded-full border border-[#B99647]/30 px-3 py-1.5 text-xs text-muted dark:border-[#D9BC69]/30 dark:text-darkmuted">
           {note.editorialStatus === 'reviewed' ? 'Проверено редактором' : 'Черновик · ожидает проверки'}
         </span>
       </header>
 
       <div className="mt-4 grid gap-x-8 gap-y-2 text-xs leading-6 text-muted dark:text-darkmuted sm:grid-cols-2">
-        <p><span className="text-text dark:text-darktext">Источник:</span> <a href={note.courseSourceUrl} target="_blank" rel="noreferrer" className="underline decoration-[#B8874A]/50 underline-offset-4">официальная страница цикла</a> и исходная запись.</p>
+        <p><span className="text-text dark:text-darktext">Источник:</span> <a href={note.courseSourceUrl} target="_blank" rel="noreferrer" className="underline decoration-[#B99647]/50 underline-offset-4">официальная страница цикла</a> и исходная запись.</p>
         <p><span className="text-text dark:text-darktext">Подготовлено:</span> {note.preparedAt}. <span className="text-text dark:text-darktext">Редакция:</span> {note.revisionDate}.</p>
         <p><span className="text-text dark:text-darktext">Редактор:</span> {note.reviewer || 'не назначен'}{note.reviewedAt ? ` · проверено ${note.reviewedAt}` : ' · проверка не проведена'}.</p>
         <p>{note.sourceMethod}</p>

@@ -69,14 +69,14 @@ const kindLabels: Record<NodeKind, string> = {
 };
 
 const kindColors: Record<NodeKind, string> = {
-  book: 'bg-[#111820] text-white dark:bg-white dark:text-[#111820]',
-  cycle: 'bg-[#B8874A]/15 text-[#805322] dark:bg-[#E0821E]/15 dark:text-[#F3B76B]',
-  lecture: 'bg-[#E8EDF3] text-[#26384B] dark:bg-[#202A36] dark:text-[#DCE7F1]',
-  topic: 'bg-[#EEF2E7] text-[#43533B] dark:bg-[#242A21] dark:text-[#D2E0C5]',
-  note: 'bg-[#F5EBD8] text-[#795522] dark:bg-[#332817] dark:text-[#E9C98E]',
+  book: 'bg-[#173D32] text-white dark:bg-white dark:text-[#173D32]',
+  cycle: 'bg-[#B99647]/15 text-[#856833] dark:bg-[#D9BC69]/15 dark:text-[#D9BC69]',
+  lecture: 'bg-[#E7E1D5] text-[#26384B] dark:bg-[#202A36] dark:text-[#DCE7F1]',
+  topic: 'bg-[#EEF2E7] text-[#43533B] dark:bg-[#242A21] dark:text-[#DEE6D2]',
+  note: 'bg-[#F0E4BE] text-[#795522] dark:bg-[#332817] dark:text-[#E9C98E]',
   term: 'bg-[#EEE9F5] text-[#594777] dark:bg-[#292335] dark:text-[#D8C9F2]',
   evidence: 'bg-[#F1E7E7] text-[#704747] dark:bg-[#302222] dark:text-[#E4C4C4]',
-  material: 'bg-[#E6F0EF] text-[#315854] dark:bg-[#1E302E] dark:text-[#C2DFDB]'
+  material: 'bg-[#DFE9DC] text-[#315854] dark:bg-[#1E302E] dark:text-[#D8E5DB]'
 };
 
 const searchHistoryStorageKey = 'affn-knowledge-map-search-history:v1';
@@ -573,7 +573,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
   return (
     <main className="space-y-6">
       <section className="panel p-7 sm:p-9">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#B8874A]/15 bg-[#B8874A]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#8C5B22] dark:border-[#E0821E]/20 dark:bg-[#E0821E]/10 dark:text-[#F3B76B]">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#B99647]/15 bg-[#B99647]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#806639] dark:border-[#D9BC69]/20 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">
           <Link2 size={14} aria-hidden="true" /> Карта знаний · связи из каталога
         </div>
         <h1 className="font-display text-4xl leading-tight tracking-[-0.04em] text-text dark:text-darktext sm:text-5xl">Карта знаний</h1>
@@ -588,9 +588,9 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
         </div>
       </section>
 
-      <div role="group" aria-label="Раздел карты знаний" className="inline-flex flex-wrap gap-1 rounded-full border border-black/5 bg-white/70 p-1 dark:border-white/10 dark:bg-[#101010]/80">
-        <button type="button" onClick={() => setActiveTab('map')} aria-pressed={activeTab === 'map'} className={`min-h-10 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === 'map' ? 'bg-[#111820] text-white dark:bg-[#F5F5F5] dark:text-[#111820]' : 'text-muted hover:text-text dark:text-darkmuted dark:hover:text-darktext'}`}>Карта</button>
-        <button type="button" onClick={() => setActiveTab('favorites')} aria-pressed={activeTab === 'favorites'} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === 'favorites' ? 'bg-[#111820] text-white dark:bg-[#F5F5F5] dark:text-[#111820]' : 'text-muted hover:text-text dark:text-darkmuted dark:hover:text-darktext'}`}>
+      <div role="group" aria-label="Раздел карты знаний" className="inline-flex flex-wrap gap-1 rounded-full border border-black/5 bg-white/70 p-1 dark:border-white/10 dark:bg-[#15221A]/80">
+        <button type="button" onClick={() => setActiveTab('map')} aria-pressed={activeTab === 'map'} className={`min-h-10 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === 'map' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'text-muted hover:text-text dark:text-darkmuted dark:hover:text-darktext'}`}>Карта</button>
+        <button type="button" onClick={() => setActiveTab('favorites')} aria-pressed={activeTab === 'favorites'} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === 'favorites' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'text-muted hover:text-text dark:text-darkmuted dark:hover:text-darktext'}`}>
           <Star size={14} aria-hidden="true" /> Избранное <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs dark:bg-white/10">{favoriteNodes.length}</span>
         </button>
       </div>
@@ -600,7 +600,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
       <section className="panel p-5 sm:p-6" aria-labelledby="knowledge-search-heading">
         <h2 id="knowledge-search-heading" className="font-display text-2xl text-text dark:text-darktext">Найти узел карты</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_13rem_16rem]">
-          <div className="flex min-h-12 items-center gap-2 rounded-2xl border border-black/5 bg-[#F7F9FC] px-4 dark:border-white/10 dark:bg-[#161616] md:col-span-2 lg:col-span-1">
+          <div className="flex min-h-12 items-center gap-2 rounded-2xl border border-black/5 bg-[#F8F6EF] px-4 dark:border-white/10 dark:bg-[#1C2B23] md:col-span-2 lg:col-span-1">
             <Search size={17} className="shrink-0 text-muted dark:text-darkmuted" aria-hidden="true" />
             <input
               type="search"
@@ -617,7 +617,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
               aria-label={voiceActive ? 'Остановить голосовой поиск' : 'Начать голосовой поиск'}
               aria-pressed={voiceActive}
               title={voiceActive ? 'Остановить голосовой поиск' : voiceSupported ? 'Искать голосом' : 'Голосовой поиск недоступен в этом браузере'}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8874A] disabled:cursor-not-allowed disabled:opacity-40 ${voiceActive ? 'bg-[#B8874A]/15 text-[#805322] dark:bg-[#E0821E]/15 dark:text-[#F3B76B]' : 'text-muted hover:bg-black/5 hover:text-text dark:text-darkmuted dark:hover:bg-white/10 dark:hover:text-darktext'}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99647] disabled:cursor-not-allowed disabled:opacity-40 ${voiceActive ? 'bg-[#B99647]/15 text-[#856833] dark:bg-[#D9BC69]/15 dark:text-[#D9BC69]' : 'text-muted hover:bg-black/5 hover:text-text dark:text-darkmuted dark:hover:bg-white/10 dark:hover:text-darktext'}`}
             >
               {voiceListening ? (
                 <span className="flex items-center gap-1" aria-hidden="true">
@@ -631,14 +631,14 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
               ) : <Mic size={17} aria-hidden="true" />}
             </button>
           </div>
-          <label className="rounded-2xl border border-black/5 bg-[#F7F9FC] px-4 py-2 dark:border-white/10 dark:bg-[#161616]">
+          <label className="rounded-2xl border border-black/5 bg-[#F8F6EF] px-4 py-2 dark:border-white/10 dark:bg-[#1C2B23]">
             <span className="mb-1 block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Тип узла</span>
             <select value={kindFilter} onChange={(event) => setKindFilter(event.target.value as 'all' | NodeKind)} className="w-full bg-transparent text-sm text-text outline-none dark:text-darktext" aria-label="Фильтр типа узла">
               <option value="all">Все типы</option>
               {(Object.keys(kindLabels) as NodeKind[]).map((kind) => <option key={kind} value={kind}>{kindLabels[kind]}</option>)}
             </select>
           </label>
-          <label className="rounded-2xl border border-black/5 bg-[#F7F9FC] px-4 py-2 dark:border-white/10 dark:bg-[#161616]">
+          <label className="rounded-2xl border border-black/5 bg-[#F8F6EF] px-4 py-2 dark:border-white/10 dark:bg-[#1C2B23]">
             <span className="mb-1 block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Категория или тег</span>
             <select value={taxonomyFilterId} onChange={(event) => setTaxonomyFilterId(event.target.value)} className="w-full bg-transparent text-sm text-text outline-none dark:text-darktext" aria-label="Фильтр категории или тега">
               <option value="">Все категории и теги</option>
@@ -668,7 +668,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
                   taxonomy ? `${taxonomy.relation === 'категория каталога' ? 'Категория' : 'Тег'}: ${taxonomy.title}` : item.taxonomyFilterId ? 'Старая категория или тег' : 'Все категории и теги'
                 ].join(' · ');
                 return (
-                  <button key={JSON.stringify([item.query, item.kindFilter, item.taxonomyFilterId])} type="button" onClick={() => restoreSearchHistory(item)} title={`${item.query || 'Поиск без текста'} — ${filterSummary}`} className="max-w-full rounded-xl border border-black/5 bg-[#F7F9FC] px-3 py-2 text-left transition hover:border-[#B8874A]/50 dark:border-white/10 dark:bg-[#161616] dark:hover:border-[#E0821E]/50">
+                  <button key={JSON.stringify([item.query, item.kindFilter, item.taxonomyFilterId])} type="button" onClick={() => restoreSearchHistory(item)} title={`${item.query || 'Поиск без текста'} — ${filterSummary}`} className="max-w-full rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-left transition hover:border-[#B99647]/50 dark:border-white/10 dark:bg-[#1C2B23] dark:hover:border-[#D9BC69]/50">
                     <span className="block max-w-64 truncate text-xs font-medium text-text dark:text-darktext">{item.query || 'Только фильтры'}</span>
                     <span className="block max-w-64 truncate text-[10px] text-muted dark:text-darkmuted">{filterSummary}</span>
                   </button>
@@ -683,7 +683,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
             <p className="mb-2 text-sm text-muted dark:text-darkmuted" aria-live="polite">{searchResults.length ? `Показано результатов: ${searchResults.length}${searchResults.length === 12 ? ' (первые 12)' : ''}` : 'Совпадений по заданным условиям нет.'}</p>
             {searchResults.length > 0 && <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
               {searchResults.map((node) => (
-                <button key={node.id} type="button" onClick={() => focusNode(node.id)} className={`flex min-h-14 items-center gap-3 rounded-2xl border border-black/5 p-3 text-left transition hover:border-[#B8874A]/50 dark:border-white/10 dark:hover:border-[#E0821E]/50 ${selectedId === node.id ? 'ring-2 ring-[#B8874A]/50 dark:ring-[#E0821E]/50' : ''}`} aria-current={selectedId === node.id ? 'true' : undefined}>
+                <button key={node.id} type="button" onClick={() => focusNode(node.id)} className={`flex min-h-14 items-center gap-3 rounded-2xl border border-black/5 p-3 text-left transition hover:border-[#B99647]/50 dark:border-white/10 dark:hover:border-[#D9BC69]/50 ${selectedId === node.id ? 'ring-2 ring-[#B99647]/50 dark:ring-[#D9BC69]/50' : ''}`} aria-current={selectedId === node.id ? 'true' : undefined}>
                   <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${kindColors[node.kind]}`}>{iconForKind(node.kind)}</span>
                   <span className="min-w-0"><span className="block truncate text-sm font-medium text-text dark:text-darktext">{node.title}</span><span className="block text-xs text-muted dark:text-darkmuted">{kindLabels[node.kind]} · {node.status}</span></span>
                 </button>
@@ -698,7 +698,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
           <article className="panel p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">Выбранный узел</div>
-              <button type="button" onClick={() => toggleFavorite(selected.id)} aria-pressed={selectedIsFavorite} aria-label={selectedIsFavorite ? `Убрать из избранного: ${selected.title}` : `Добавить в избранное: ${selected.title}`} title={selectedIsFavorite ? 'Убрать из избранного' : 'Добавить в избранное'} className={`icon-button shrink-0 ${selectedIsFavorite ? 'text-[#B8874A] dark:text-[#E0821E]' : ''}`}>
+              <button type="button" onClick={() => toggleFavorite(selected.id)} aria-pressed={selectedIsFavorite} aria-label={selectedIsFavorite ? `Убрать из избранного: ${selected.title}` : `Добавить в избранное: ${selected.title}`} title={selectedIsFavorite ? 'Убрать из избранного' : 'Добавить в избранное'} className={`icon-button shrink-0 ${selectedIsFavorite ? 'text-[#B99647] dark:text-[#D9BC69]' : ''}`}>
                 <Star size={17} className={selectedIsFavorite ? 'fill-current' : ''} aria-hidden="true" />
               </button>
             </div>
@@ -710,12 +710,12 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
               </div>
             </div>
             <p className="mt-4 text-sm leading-6 text-muted dark:text-darkmuted">{selected.description}</p>
-            <div className="mt-4 rounded-2xl border border-black/5 bg-[#F7F9FC] p-3 text-sm dark:border-white/10 dark:bg-[#161616]">
+            <div className="mt-4 rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 text-sm dark:border-white/10 dark:bg-[#1C2B23]">
               <span className="block text-[10px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Редакционный статус / происхождение</span>
               <span className="mt-1 block text-text dark:text-darktext">{selected.status}</span>
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
-              {selected.targetPath && <button type="button" onClick={() => onNavigate(selected.targetPath!)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#111820] px-4 py-2.5 text-sm font-medium text-white dark:bg-[#F5F5F5] dark:text-[#111820]">Открыть материал <ArrowUpRight size={15} aria-hidden="true" /></button>}
+              {selected.targetPath && <button type="button" onClick={() => onNavigate(selected.targetPath!)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173D32] px-4 py-2.5 text-sm font-medium text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">Открыть материал <ArrowUpRight size={15} aria-hidden="true" /></button>}
               {selected.sourceUrl && <a href={selected.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-black/10 px-4 py-2.5 text-sm font-medium text-text dark:border-white/15 dark:text-darktext">{selected.sourceLabel || 'Открыть источник'} <ArrowUpRight size={15} aria-hidden="true" /></a>}
             </div>
           </article>
@@ -749,7 +749,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
             ) : (
               <p className="mt-5 rounded-2xl border border-dashed border-black/15 p-4 text-sm leading-6 text-muted dark:border-white/15 dark:text-darkmuted">В доступных данных пока нет связей для этого узла. Новые связи появятся только после добавления источника или явной записи в каталоге.</p>
             )}
-            {selected.kind === 'note' && selected.status.includes('Черновик') && <p className="mt-4 rounded-2xl border border-[#B8874A]/20 bg-[#B8874A]/10 p-3 text-xs leading-5 text-[#805322] dark:border-[#E0821E]/20 dark:bg-[#E0821E]/10 dark:text-[#F3B76B]">Материал черновой: ссылки и сведения показаны как записи конспекта и не обозначают независимую редакторскую проверку.</p>}
+            {selected.kind === 'note' && selected.status.includes('Черновик') && <p className="mt-4 rounded-2xl border border-[#B99647]/20 bg-[#B99647]/10 p-3 text-xs leading-5 text-[#856833] dark:border-[#D9BC69]/20 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">Материал черновой: ссылки и сведения показаны как записи конспекта и не обозначают независимую редакторскую проверку.</p>}
           </div>
         </section>
       )}
@@ -773,7 +773,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
                     <span className="min-w-0"><span className="block truncate text-sm font-medium text-text dark:text-darktext">{node.title}</span><span className="block truncate text-xs text-muted dark:text-darkmuted">{kindLabels[node.kind]} · {node.status}</span></span>
                   </button>
                   <button type="button" onClick={() => toggleFavorite(node.id)} aria-label={`Убрать из избранного: ${node.title}`} title="Убрать из избранного" className="icon-button h-9 w-9 shrink-0">
-                    <Star size={16} className="fill-current text-[#B8874A] dark:text-[#E0821E]" aria-hidden="true" />
+                    <Star size={16} className="fill-current text-[#B99647] dark:text-[#D9BC69]" aria-hidden="true" />
                   </button>
                 </article>
               ))}

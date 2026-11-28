@@ -28,14 +28,14 @@ export function BooksPage({ onOpenCycle }: { onOpenCycle: (id: string) => void }
             const cycle = cycles.find((item) => item.id === book.cycleId);
             return (
               <article key={book.id} className="panel flex flex-col p-5 sm:p-6">
-                <div className="text-xs uppercase tracking-[0.12em] text-[#8C5B22] dark:text-[#F3B76B]">{book.subtitle}</div>
+                <div className="text-xs uppercase tracking-[0.12em] text-[#806639] dark:text-[#D9BC69]">{book.subtitle}</div>
                 <h3 className="mt-3 font-display text-2xl leading-tight text-text dark:text-darktext">{book.title}</h3>
                 <div className="mt-2 text-sm text-muted dark:text-darkmuted">{book.author}</div>
                 <p className="mt-4 flex-1 text-sm leading-6 text-muted dark:text-darkmuted">{book.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  <a href={book.pdfUrl} target="_blank" rel="noreferrer" className="rounded-full bg-[#111820] px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-[#F5F5F5] dark:text-[#111820]">Открыть PDF</a>
+                  <a href={book.pdfUrl} target="_blank" rel="noreferrer" className="rounded-full bg-[#173D32] px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-[#F1EEE5] dark:text-[#173D32]">Открыть PDF</a>
                   <a href={book.sourceUrl} target="_blank" rel="noreferrer" className="rounded-full border border-black/10 px-4 py-2.5 text-sm text-text transition hover:-translate-y-0.5 dark:border-white/10 dark:text-darktext">Страница источника</a>
-                  {cycle && <button onClick={() => onOpenCycle(cycle.id)} className="rounded-full border border-[#B8874A]/30 bg-[#B8874A]/10 px-4 py-2.5 text-sm text-[#8C5B22] transition hover:-translate-y-0.5 dark:border-[#E0821E]/30 dark:bg-[#E0821E]/10 dark:text-[#F3B76B]">Слушать {cycle.totalLessons} уроков</button>}
+                  {cycle && <button onClick={() => onOpenCycle(cycle.id)} className="rounded-full border border-[#B99647]/30 bg-[#B99647]/10 px-4 py-2.5 text-sm text-[#806639] transition hover:-translate-y-0.5 dark:border-[#D9BC69]/30 dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">Слушать {cycle.totalLessons} уроков</button>}
                 </div>
               </article>
             );
@@ -84,7 +84,7 @@ function CycleCollectionGrid({ onOpenCycle }: { onOpenCycle: (id: string) => voi
                 <span className="text-text dark:text-darktext">{lessons.length} уроков</span>
                 <span className="text-muted dark:text-darkmuted">{lessons.every((lecture) => lecture.duration > 0) ? formatDuration(lessons.reduce((sum, lecture) => sum + lecture.duration, 0)) : 'Длительность уточняется'}</span>
               </div>
-              <div className="mt-4 text-sm font-medium text-[#8C5B22] dark:text-[#F3B76B]">Открыть цикл →</div>
+              <div className="mt-4 text-sm font-medium text-[#806639] dark:text-[#D9BC69]">Открыть цикл →</div>
             </div>
           </button>
         );

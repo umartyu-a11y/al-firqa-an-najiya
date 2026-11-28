@@ -66,7 +66,7 @@ export function HandwritingPad({ strokes = [], onChange, label }: { strokes?: Ha
     const point = getPoint(event);
     const stroke: ActiveStroke = {
       pointerId: event.pointerId,
-      color: tool === 'pencil' ? '#263238' : '#9b6d32',
+      color: tool === 'pencil' ? '#263238' : '#98793B',
       width: thicknessMm * CSS_PX_PER_MM,
       opacity: tool === 'pencil' ? 0.82 : 1,
       points: [point],
@@ -112,14 +112,14 @@ export function HandwritingPad({ strokes = [], onChange, label }: { strokes?: Ha
   };
 
   return (
-    <div className="mt-3 rounded-2xl border border-black/5 bg-[#F7F9FC] p-3 dark:border-white/10 dark:bg-[#161616]">
+    <div className="mt-3 rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 dark:border-white/10 dark:bg-[#1C2B23]">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="mr-auto text-xs font-medium text-muted dark:text-darkmuted">Рисунок к закладке</span>
-        <button type="button" aria-pressed={tool === 'pencil'} onClick={() => setTool('pencil')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pencil' ? 'bg-[#111820] text-white dark:bg-[#F5F5F5] dark:text-[#111820]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>Карандаш</button>
-        <button type="button" aria-pressed={tool === 'pen'} onClick={() => setTool('pen')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pen' ? 'bg-[#111820] text-white dark:bg-[#F5F5F5] dark:text-[#111820]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>Перо</button>
+        <button type="button" aria-pressed={tool === 'pencil'} onClick={() => setTool('pencil')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pencil' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>Карандаш</button>
+        <button type="button" aria-pressed={tool === 'pen'} onClick={() => setTool('pen')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pen' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>Перо</button>
         <label className="flex min-w-40 items-center gap-2 text-xs text-muted dark:text-darkmuted">
           <span>Толщина</span>
-          <input type="range" min="1" max="10" step="0.5" value={thicknessMm} onChange={(event) => setThicknessMm(Number(event.target.value))} aria-label="Толщина линии, миллиметры" className="w-full accent-[#B8874A] dark:accent-[#E0821E]" />
+          <input type="range" min="1" max="10" step="0.5" value={thicknessMm} onChange={(event) => setThicknessMm(Number(event.target.value))} aria-label="Толщина линии, миллиметры" className="w-full accent-[#B99647] dark:accent-[#D9BC69]" />
           <output className="w-10 text-right tabular-nums">{thicknessMm} мм</output>
         </label>
         <button type="button" disabled={!safeStrokes.length} onClick={() => onChange(safeStrokes.slice(0, -1))} className="rounded-full border border-black/10 px-3 py-2 text-xs text-muted disabled:opacity-40 dark:border-white/10 dark:text-darkmuted">Отменить</button>

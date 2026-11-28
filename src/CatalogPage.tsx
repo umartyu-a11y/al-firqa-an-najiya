@@ -49,7 +49,7 @@ export function CatalogPage({
             <h1 className="mt-2 font-display text-3xl leading-tight tracking-[-0.04em] text-text dark:text-darktext sm:text-4xl">Лекции</h1>
           </div>
 
-          <div className="flex w-full min-w-0 items-center gap-2 rounded-full border border-black/5 bg-[#F7F9FC] px-3 py-2 text-sm text-muted focus-within:ring-2 focus-within:ring-[#B8874A]/60 sm:max-w-xl dark:border-white/10 dark:bg-[#161616] dark:text-darkmuted">
+          <div className="flex w-full min-w-0 items-center gap-2 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-sm text-muted focus-within:ring-2 focus-within:ring-[#B99647]/60 sm:max-w-xl dark:border-white/10 dark:bg-[#1C2B23] dark:text-darkmuted">
             <Search size={16} />
             <input
               value={search}
@@ -62,7 +62,7 @@ export function CatalogPage({
         </div>
 
         <div className="mt-4 grid gap-2 sm:mt-5 sm:grid-cols-2 sm:gap-3 xl:grid-cols-4">
-          <div className="rounded-2xl border border-black/5 bg-[#F7F9FC] p-3 dark:border-white/10 dark:bg-[#161616]">
+          <div className="rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 dark:border-white/10 dark:bg-[#1C2B23]">
             <label htmlFor="catalog-category" className="mb-2 block text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Категория</label>
             <select
               id="catalog-category"
@@ -79,7 +79,7 @@ export function CatalogPage({
             </select>
           </div>
 
-          <div className="rounded-2xl border border-black/5 bg-[#F7F9FC] p-3 dark:border-white/10 dark:bg-[#161616]">
+          <div className="rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 dark:border-white/10 dark:bg-[#1C2B23]">
             <label htmlFor="catalog-author" className="mb-2 block text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Автор</label>
             <select
               id="catalog-author"
@@ -95,7 +95,7 @@ export function CatalogPage({
             </select>
           </div>
 
-          <div className="rounded-2xl border border-black/5 bg-[#F7F9FC] p-3 dark:border-white/10 dark:bg-[#161616]">
+          <div className="rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 dark:border-white/10 dark:bg-[#1C2B23]">
             <label htmlFor="catalog-cycle" className="mb-2 block text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Учебный цикл</label>
             <select
               id="catalog-cycle"
@@ -107,7 +107,7 @@ export function CatalogPage({
             </select>
           </div>
 
-          <div className="rounded-2xl border border-black/5 bg-[#F7F9FC] p-3 dark:border-white/10 dark:bg-[#161616]">
+          <div className="rounded-2xl border border-black/5 bg-[#F8F6EF] p-3 dark:border-white/10 dark:bg-[#1C2B23]">
             <label htmlFor="catalog-sort" className="mb-2 block text-xs uppercase tracking-[0.12em] text-muted dark:text-darkmuted">Сортировка</label>
             <select
               id="catalog-sort"
@@ -143,7 +143,7 @@ export function CatalogPage({
           <div className="panel col-span-full p-8 text-center">
             <div className="font-display text-2xl">Ничего не найдено</div>
             <p className="mt-2 text-sm text-muted dark:text-darkmuted">Попробуйте изменить поисковый запрос или фильтры.</p>
-            {hasActiveFilters && <button type="button" onClick={resetFilters} className="mt-5 min-h-11 rounded-full bg-[#111820] px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-[#F5F5F5] dark:text-[#111820]">Сбросить фильтры</button>}
+            {hasActiveFilters && <button type="button" onClick={resetFilters} className="mt-5 min-h-11 rounded-full bg-[#173D32] px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-[#F1EEE5] dark:text-[#173D32]">Сбросить фильтры</button>}
           </div>
         )}
       </section>
