@@ -1,0 +1,3 @@
+[functions.transcribe-audio]
+# GET audio proxy requests use a short-lived HMAC ticket; POST requests validate the Supabase user in code.
+verify_jwt = false

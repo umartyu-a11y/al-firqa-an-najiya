@@ -598,6 +598,10 @@ function App() {
   }, [currentLectureId, lectureMap]);
 
   useEffect(() => {
+    setRepeatSegment({ start: null, end: null, active: false });
+  }, [currentLectureId]);
+
+  useEffect(() => {
     if (!audioRef.current) return;
     const audio = audioRef.current;
     audio.playbackRate = playerState.rate;
@@ -695,6 +699,26 @@ function App() {
 
   const updateBookmarkNote = (id: string, note: string) => {
     setBookmarks((prev) => prev.map((item) => item.id === id ? { ...item, note } : item));
+  };
+
+  const insertTranscriptionAt = (startSeconds: number, text: string) => {
+    if (!currentLectureId || !text.trim()) return;
+    const time = Math.floor(startSeconds);
+    const id = `${currentLectureId}-${time}`;
+    const transcription = text.trim();
+    setBookmarks((prev) => {
+      const existing = prev.find((item) => item.id === id);
+      if (existing) {
+        const combinedNote = [existing.note?.trim(), transcription].filter(Boolean).join('\n\n');
+        return prev.map((item) => item.id === id ? { ...item, note: combinedNote } : item);
+      }
+      return [{ id, lectureId: currentLectureId, time, createdAt: new Date().toISOString(), note: transcription, tags: [], handwriting: [] }, ...prev].slice(0, 100);
+    });
+  };
+
+  const pausePlayerForTranscription = () => {
+    audioRef.current?.pause();
+    setPlayerState((prev) => ({ ...prev, isPlaying: false }));
   };
 
   const updateBookmarkDrawing = (id: string, handwriting: HandwritingStroke[]) => {
@@ -1122,6 +1146,8 @@ function App() {
           onClearRepeat={clearRepeat}
           repeatLesson={repeatLesson}
           onToggleRepeatLesson={() => setRepeatLesson((prev) => !prev)}
+          onInsertTranscription={insertTranscriptionAt}
+          onPausePlayer={pausePlayerForTranscription}
         />
       );
     }

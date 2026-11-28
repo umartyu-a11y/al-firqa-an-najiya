@@ -7,6 +7,7 @@ import { LectureNotes } from './LectureNotes';
 import { lectureOutlines, type LectureOutlineEntry } from './data/lecture-outlines';
 import { abuyahyaAdditionalOutlines } from './data/abuyahya-extra-outlines';
 import { formatDuration, getLectureTopicTitle, readQuizQuestions } from './lib/lecturePresentation';
+import { MAX_TRANSCRIPTION_SECONDS, transcribeAudioRange } from './lib/audioTranscription';
 import type { BookmarkItem, HandwritingStroke, Lecture, QuizQuestion } from './types';
 
 function AudioTranscriptSection({ sourceUrl }: { sourceUrl?: string }) {
@@ -63,7 +64,7 @@ const resizeNoteField = (element: HTMLTextAreaElement | null) => {
   element.style.overflowY = element.scrollHeight > maxHeight ? 'auto' : 'hidden';
 };
 
-export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorite, onOpenLecture, playerState, onSeek, onTogglePlay, bookmarks, onAddBookmark, onRemoveBookmark, onUpdateBookmarkNote, onUpdateBookmarkDrawing, onUpdateBookmarkTags, onExportText, onExportPdf, repeatSegment, onSetRepeatPoint, onClearRepeat, repeatLesson, onToggleRepeatLesson }: {
+export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorite, onOpenLecture, playerState, onSeek, onTogglePlay, bookmarks, onAddBookmark, onRemoveBookmark, onUpdateBookmarkNote, onUpdateBookmarkDrawing, onUpdateBookmarkTags, onExportText, onExportPdf, repeatSegment, onSetRepeatPoint, onClearRepeat, repeatLesson, onToggleRepeatLesson, onInsertTranscription, onPausePlayer }: {
   lecture: Lecture;
   cycleLectures: Lecture[];
   favorites: string[];
@@ -85,6 +86,8 @@ export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorit
   onClearRepeat: () => void;
   repeatLesson: boolean;
   onToggleRepeatLesson: () => void;
+  onInsertTranscription: (startSeconds: number, text: string) => void;
+  onPausePlayer: () => void;
 }) {
   const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>(() => readQuizQuestions(lecture.id));
   const [quizMode, setQuizMode] = useState<'take' | 'create'>('take');
@@ -95,6 +98,27 @@ export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorit
   const [draftCorrect, setDraftCorrect] = useState(0);
   const [sourceText, setSourceText] = useState('');
   const [additionalOutline, setAdditionalOutline] = useState<{ lectureId: string; entry: LectureOutlineEntry } | null>(null);
+  const [transcriptionPhase, setTranscriptionPhase] = useState<'idle' | 'preparing' | 'recording' | 'transcribing'>('idle');
+  const [transcriptionMessage, setTranscriptionMessage] = useState('');
+  const transcriptionBusy = transcriptionPhase !== 'idle';
+  const canTranscribeRange = repeatSegment.start !== null && repeatSegment.end !== null
+    && repeatSegment.end - repeatSegment.start >= 2
+    && repeatSegment.end - repeatSegment.start <= MAX_TRANSCRIPTION_SECONDS;
+
+  const handleTranscribeRange = async () => {
+    if (!canTranscribeRange || repeatSegment.start === null || repeatSegment.end === null || transcriptionBusy) return;
+    setTranscriptionMessage('');
+    onPausePlayer();
+    try {
+      const text = await transcribeAudioRange(lecture.audioUrl, repeatSegment.start, repeatSegment.end, setTranscriptionPhase);
+      onInsertTranscription(repeatSegment.start, text);
+      setTranscriptionMessage(t('Расшифровка добавлена в заметку к отметке A.'));
+    } catch (error) {
+      setTranscriptionMessage(t(error instanceof Error ? error.message : 'Не удалось расшифровать этот фрагмент.'));
+    } finally {
+      setTranscriptionPhase('idle');
+    }
+  };
 
   useEffect(() => {
     setQuizQuestions(readQuizQuestions(lecture.id));
@@ -245,6 +269,13 @@ export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorit
           {(repeatSegment.start !== null || repeatSegment.end !== null) && <button onClick={onClearRepeat} className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm text-muted underline underline-offset-4 dark:text-darkmuted">{t("Сбросить A–B")}</button>}
           <button onClick={onToggleRepeatLesson} className={`inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm ${repeatLesson ? 'bg-[#B99647] text-white dark:bg-[#D9BC69]' : 'border border-black/5 bg-[#F8F6EF] text-text dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext'}`}>{t("Повтор урока")}</button>
         </div>
+        <div className="mt-3 flex flex-col items-start gap-2">
+          <button type="button" onClick={() => void handleTranscribeRange()} disabled={!canTranscribeRange || transcriptionBusy} className="inline-flex min-h-11 items-center rounded-full bg-[#173D32] px-4 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#F1EEE5] dark:text-[#173D32]">
+            {t(transcriptionPhase === 'preparing' ? 'Подготовка аудио…' : transcriptionPhase === 'recording' ? 'Запись отмеченного отрывка…' : transcriptionPhase === 'transcribing' ? 'Распознавание речи…' : 'Расшифровать A–B и добавить в заметку')}
+          </button>
+          <p className="text-xs leading-5 text-muted dark:text-darkmuted">{t('Для работы нужны отметки A и B, вход в аккаунт и фрагмент от 2 секунд до 3 минут. Текст добавится к заметке в точке A.')}</p>
+          {!!transcriptionMessage && <p role="status" aria-live="polite" className="max-w-2xl text-sm leading-6 text-muted dark:text-darkmuted">{transcriptionMessage}</p>}
+        </div>
 
         {bookmarks.length > 0 && (
           <div className="mt-4 rounded-2xl border border-black/5 bg-[#F8F6EF] p-4 dark:border-white/10 dark:bg-[#1C2B23]">
@@ -262,7 +293,7 @@ export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorit
                     <button onClick={() => onSeek(item.time)} className="font-medium text-text underline decoration-[#B99647]/50 underline-offset-4 dark:text-darktext">{formatDuration(item.time)}</button>
                     <button onClick={() => onRemoveBookmark(item.id)} aria-label={`Удалить закладку ${formatDuration(item.time)}`} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-black/5 px-3 text-sm text-muted dark:border-white/10 dark:text-darkmuted">{t("Удалить")}</button>
                   </div>
-                  <textarea ref={resizeNoteField} value={item.note || ''} onInput={(event) => resizeNoteField(event.currentTarget)} onChange={(event) => onUpdateBookmarkNote(item.id, event.target.value)} maxLength={500} rows={2} placeholder={t("Добавить заметку к этому фрагменту…")} aria-label={`Заметка к закладке ${formatDuration(item.time)}`} className="mt-2 w-full resize-y rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-sm text-text outline-none placeholder:text-muted dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext dark:placeholder:text-darkmuted" />
+                  <textarea ref={resizeNoteField} value={item.note || ''} onInput={(event) => resizeNoteField(event.currentTarget)} onChange={(event) => onUpdateBookmarkNote(item.id, event.target.value)} maxLength={20000} rows={2} placeholder={t("Добавить заметку к этому фрагменту…")} aria-label={`Заметка к закладке ${formatDuration(item.time)}`} className="mt-2 w-full resize-y rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-sm text-text outline-none placeholder:text-muted dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext dark:placeholder:text-darkmuted" />
                   <HandwritingPad label={`Рисунок к закладке ${formatDuration(item.time)}`} strokes={item.handwriting} onChange={(drawing) => onUpdateBookmarkDrawing(item.id, drawing)} />
                   <input value={(item.tags || []).join(', ')} onChange={(event) => onUpdateBookmarkTags(item.id, event.target.value)} placeholder={t("Теги через запятую: акыда, повторить")} aria-label={`Теги к закладке ${formatDuration(item.time)}`} className="mt-2 w-full rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs text-text outline-none placeholder:text-muted dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext dark:placeholder:text-darkmuted" />
                   {!!item.tags?.length && <div className="mt-2 flex flex-wrap gap-1.5">{item.tags.map((tag) => <span key={tag} className="rounded-full bg-[#B99647]/10 px-2 py-1 text-[11px] text-[#866D36] dark:bg-[#D9BC69]/10 dark:text-[#D9BC69]">#{tag}</span>)}</div>}
