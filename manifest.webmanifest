@@ -5,8 +5,8 @@
   "start_url": "/al-firqa-an-najiya/",
   "scope": "/al-firqa-an-najiya/",
   "display": "standalone",
-  "background_color": "#F2F6FA",
-  "theme_color": "#F2F6FA",
+  "background_color": "#F3F0E8",
+  "theme_color": "#F3F0E8",
   "icons": [
     {
       "src": "/al-firqa-an-najiya/logo-icon.png",
