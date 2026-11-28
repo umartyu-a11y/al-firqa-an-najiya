@@ -97,7 +97,125 @@ html.dark .panel:hover {
 }
 
 .icon-button {
-  @apply flex h-10 w-10 items-center justify-center rounded-full border border-[#DDD8CB] bg-[#F8F6EF] text-text transition hover:-translate-y-0.5 hover:border-[#B99647]/50 hover:bg-[#F0EBDD] dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext;
+  @apply flex h-10 w-10 items-center justify-center rounded-xl border border-[#B99647]/40 bg-[#173D32] text-[#F8F5EA] shadow-[0_5px_12px_rgba(23,61,50,0.16)] transition hover:-translate-y-0.5 hover:border-[#D9BC69] hover:bg-[#20513F] hover:shadow-[0_8px_18px_rgba(23,61,50,0.22)] active:translate-y-0 active:scale-[0.97] dark:border-[#D9BC69]/50 dark:bg-[#173D32] dark:text-[#F8F5EA];
+}
+
+.icon-button svg {
+  stroke-width: 2;
+}
+
+.player-dock {
+  color: #F8F5EA;
+}
+
+.player-dock .player-shell {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(224, 199, 125, 0.56);
+  background: linear-gradient(132deg, #174F3F 0%, #103C30 58%, #0C3026 100%);
+  box-shadow: 0 20px 56px rgba(7, 37, 26, 0.34);
+  color: #F8F5EA;
+}
+
+.player-dock .player-shell::after {
+  position: absolute;
+  top: -160px;
+  right: -85px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(224, 199, 125, 0.3);
+  border-radius: 50%;
+  box-shadow: 0 0 0 16px rgba(224, 199, 125, 0.045), 0 0 0 36px rgba(224, 199, 125, 0.03);
+  content: '';
+  pointer-events: none;
+}
+
+.player-dock .player-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.player-dock .player-title {
+  color: #FFFDF7 !important;
+}
+
+.player-dock .player-meta,
+.player-dock .player-time {
+  color: rgba(248, 245, 234, 0.73) !important;
+}
+
+.player-dock .player-meta span:last-child,
+.player-dock .player-time span {
+  color: #E6CD86;
+}
+
+.player-dock .player-control {
+  border-color: rgba(224, 199, 125, 0.32) !important;
+  background: rgba(248, 245, 234, 0.08) !important;
+  color: #F8F5EA !important;
+}
+
+.player-dock .player-control:hover,
+.player-dock .player-control:focus-visible {
+  border-color: rgba(230, 205, 134, 0.78) !important;
+  background: rgba(248, 245, 234, 0.15) !important;
+}
+
+.player-dock .player-skip {
+  min-width: 3.25rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.player-dock .player-play {
+  border-color: rgba(255, 241, 193, 0.75) !important;
+  background: linear-gradient(145deg, #F0D98F, #D7B65B) !important;
+  color: #173D32 !important;
+  box-shadow: 0 5px 18px rgba(215, 182, 91, 0.25);
+}
+
+.player-dock .player-play:hover {
+  background: #F4DEA0 !important;
+}
+
+.player-dock .player-wave-mark {
+  border: 1px solid rgba(230, 205, 134, 0.48);
+  background: rgba(248, 245, 234, 0.08) !important;
+  color: #E6CD86 !important;
+}
+
+.player-dock .player-error {
+  color: #FFD8CB !important;
+}
+
+.player-dock .player-action {
+  border-color: rgba(255, 216, 203, 0.55);
+  color: #FFE8DF;
+}
+
+.player-dock .player-select option {
+  background: #103C30;
+  color: #F8F5EA;
+}
+
+.player-dock input[type="range"] {
+  background: rgba(248, 245, 234, 0.24);
+}
+
+.player-dock input[type="range"]::-webkit-slider-thumb {
+  background: #E6CD86;
+  box-shadow: 0 0 0 4px rgba(230, 205, 134, 0.2);
+}
+
+.player-dock .player-collapsed-button {
+  border-color: rgba(224, 199, 125, 0.56);
+  background: linear-gradient(132deg, #174F3F, #0C3026);
+  color: #F8F5EA;
+  box-shadow: 0 12px 34px rgba(7, 37, 26, 0.34);
+}
+
+.brand-logo-frame {
+  box-shadow: 0 4px 14px rgba(23, 61, 50, 0.1);
 }
 
 .search-highlight {

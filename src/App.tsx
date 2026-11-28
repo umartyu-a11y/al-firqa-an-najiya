@@ -246,6 +246,7 @@ function App() {
     sleepMinutes: 0,
     volume: Number(localStorage.getItem('affn-volume') ?? 1)
   });
+  const [playerVisible, setPlayerVisible] = useState(false);
   const [audioStatus, setAudioStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [repeatSegment, setRepeatSegment] = useState<{ start: number | null; end: number | null; active: boolean }>({ start: null, end: null, active: false });
   const [repeatLesson, setRepeatLesson] = useState(false);
@@ -594,11 +595,13 @@ function App() {
     if (!currentLectureId) {
       const firstLecture = lectureData[0];
       setCurrentLectureId(firstLecture.id);
+      setPlayerVisible(true);
       setPlayerState((prev) => ({ ...prev, isPlaying: true }));
       pushHistory(firstLecture.id);
       return;
     }
 
+    if (!playerState.isPlaying) setPlayerVisible(true);
     setPlayerState((prev) => ({ ...prev, isPlaying: !prev.isPlaying }));
   };
 
@@ -606,6 +609,7 @@ function App() {
     const audio = audioRef.current;
     if (!audio || !currentLectureId) return;
     setAudioStatus('loading');
+    setPlayerVisible(true);
     setPlayerState((prev) => ({ ...prev, isPlaying: true }));
     audio.load();
     audio.play().catch(() => {
@@ -748,7 +752,7 @@ function App() {
       title: currentLecture.title,
       artist: currentLecture.author,
       album: currentLecture.cycle,
-      artwork: [{ src: new URL(`${import.meta.env.BASE_URL}favicon.svg`, window.location.origin).href, sizes: 'any', type: 'image/svg+xml' }]
+      artwork: [{ src: new URL(`${import.meta.env.BASE_URL}logo-arabic-app.png`, window.location.origin).href, sizes: '512x512', type: 'image/png' }]
     });
     navigator.mediaSession.playbackState = playerState.isPlaying ? 'playing' : 'paused';
 
@@ -757,7 +761,10 @@ function App() {
       handleSeek(Math.max(0, Math.min(audioRef.current.duration || currentLecture.duration, audioRef.current.currentTime + offset)));
     };
 
-    navigator.mediaSession.setActionHandler('play', () => setPlayerState((prev) => ({ ...prev, isPlaying: true })));
+    navigator.mediaSession.setActionHandler('play', () => {
+      setPlayerVisible(true);
+      setPlayerState((prev) => ({ ...prev, isPlaying: true }));
+    });
     navigator.mediaSession.setActionHandler('pause', () => setPlayerState((prev) => ({ ...prev, isPlaying: false })));
     navigator.mediaSession.setActionHandler('previoustrack', prevLecture);
     navigator.mediaSession.setActionHandler('nexttrack', nextLecture);
@@ -785,6 +792,7 @@ function App() {
     const targetHash = `#/lecture/${lectureId}`;
     pendingUserLectureNavigation.current = window.location.hash === targetHash ? null : lectureId;
     setCurrentLectureId(lectureId);
+    setPlayerVisible(true);
     setPlayerState((prev) => ({ ...prev, isPlaying: true, currentTime: getAudioProgress(lectureId) }));
     pushHistory(lectureId);
     navigate(`/lecture/${lectureId}`);
@@ -1139,8 +1147,8 @@ function App() {
         <header className="sticky top-3 z-40 mb-8">
           <div className="mx-auto flex max-w-[1280px] items-center justify-between rounded-[28px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_8px_30px_rgba(17,24,32,0.06)] backdrop-blur-xl sm:rounded-full sm:px-4 sm:py-3 dark:border-white/10 dark:bg-[#15221A]/85">
             <button className="flex items-center gap-2 sm:gap-3" onClick={() => navigate('/')}>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#173D32] p-1.5 sm:h-10 sm:w-10 dark:bg-[#F1EEE5]">
-                <img src={`${import.meta.env.BASE_URL}logo-icon.png`} alt="" className="h-full w-full object-contain" />
+              <div className="brand-logo-frame flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#C4A454]/45 bg-white p-1 shadow-sm sm:h-11 sm:w-[54px]">
+                <img src={`${import.meta.env.BASE_URL}logo-arabic.png`} alt="الفرقة الناجية" className="h-full w-full object-contain" />
               </div>
               <div className="text-left">
                 <div className="font-semibold tracking-[0.12em] text-[10px] uppercase text-muted dark:text-darkmuted">
@@ -1250,7 +1258,7 @@ function App() {
         </footer>
       </div>
 
-      <MiniPlayer
+      {playerVisible && <MiniPlayer
         lecture={currentLecture}
         isPlaying={playerState.isPlaying}
         currentTime={playerState.currentTime}
@@ -1268,7 +1276,7 @@ function App() {
         onSeek={handleSeek}
         sleepMinutes={playerState.sleepMinutes}
         setSleepMinutes={(minutes) => setPlayerState((prev) => ({ ...prev, sleepMinutes: minutes }))}
-      />
+      />}
 
       {authOpen && (
         <AuthDialog
@@ -1305,6 +1313,7 @@ function App() {
         onPlay={() => {
           handlingTrackEnd.current = false;
           navigator.mediaSession && (navigator.mediaSession.playbackState = 'playing');
+          setPlayerVisible(true);
           setPlayerState((prev) => ({ ...prev, isPlaying: true }));
         }}
         onError={() => {
@@ -1848,8 +1857,8 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
 
   if (collapsed) {
     return (
-      <div className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-3 z-50 xl:bottom-3 xl:right-5">
-        <button onClick={() => setCollapsed(false)} aria-label="Показать аудиоплеер" title="Показать аудиоплеер" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/5 bg-white/95 px-4 py-3 text-sm font-medium text-text shadow-[0_12px_40px_rgba(17,24,32,0.2)] backdrop-blur-xl transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#15221A]/95 dark:text-darktext">
+      <div className="player-dock fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-3 z-50 xl:bottom-3 xl:right-5">
+        <button onClick={() => setCollapsed(false)} aria-label="Показать аудиоплеер" title="Показать аудиоплеер" className="player-collapsed-button inline-flex min-h-12 items-center gap-2 rounded-full border border-black/5 bg-white/95 px-4 py-3 text-sm font-medium text-text shadow-[0_12px_40px_rgba(17,24,32,0.2)] backdrop-blur-xl transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#15221A]/95 dark:text-darktext">
           <ChevronUp size={17} aria-hidden="true" />
           Плеер
         </button>
@@ -1859,7 +1868,7 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
 
   return (
     <div
-      className="fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-50 px-3 pb-3 sm:px-5 xl:bottom-0"
+      className="player-dock fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-50 px-3 pb-3 sm:px-5 xl:bottom-0"
       onTouchStart={(event) => {
         const touch = event.touches[0];
         const target = event.target;
@@ -1884,10 +1893,10 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
       }}
       onTouchCancel={() => { touchStart.current = null; }}
     >
-      <div className="mx-auto max-w-[1360px] rounded-[28px] border border-black/5 bg-white/90 p-3 shadow-[0_18px_60px_rgba(17,24,32,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#15221A]/90">
+      <div className="player-shell mx-auto max-w-[1360px] rounded-[28px] border border-black/5 bg-white/90 p-3 shadow-[0_18px_60px_rgba(17,24,32,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#15221A]/90">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">
+            <div className="player-wave-mark flex h-12 w-12 items-center justify-center rounded-2xl bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">
               <div className="flex h-5 items-end gap-0.5" aria-label={isPlaying ? 'Воспроизведение' : 'Пауза'} role="img">
                 {[3, 7, 11, 6, 14, 9, 5, 12].map((height, index) => (
                   <span key={index} className={`wave-bar w-0.5 rounded-full bg-current ${isPlaying ? 'wave-bar-active' : ''}`} style={{ height: `${height}px`, animationDelay: `${index * 80}ms` }} />
@@ -1895,49 +1904,49 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
               </div>
             </div>
             <div className="min-w-0">
-              <div className="truncate text-sm font-medium text-text dark:text-darktext">{lecture.title}</div>
-              <div className="flex items-center gap-2 truncate text-xs text-muted dark:text-darkmuted"><span>{lecture.author}</span><span aria-live="polite">{audioStatus === 'loading' ? 'Загрузка аудио…' : audioStatus === 'error' ? 'Ошибка загрузки' : isPlaying ? 'Воспроизводится' : 'Пауза'}</span></div>
+              <div className="player-title truncate text-sm font-medium text-text dark:text-darktext">{lecture.title}</div>
+              <div className="player-meta flex items-center gap-2 truncate text-xs text-muted dark:text-darkmuted"><span>{lecture.author}</span><span aria-live="polite">{audioStatus === 'loading' ? 'Загрузка аудио…' : audioStatus === 'error' ? 'Ошибка загрузки' : isPlaying ? 'Воспроизводится' : 'Пауза'}</span></div>
             </div>
-            <button onClick={() => setCollapsed(true)} aria-label="Свернуть аудиоплеер" title="Свернуть аудиоплеер" className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/5 bg-[#F8F6EF] text-text transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">
+            <button onClick={() => setCollapsed(true)} aria-label="Свернуть аудиоплеер" title="Свернуть аудиоплеер" className="player-control ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/5 bg-[#F8F6EF] text-text transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">
               <ChevronDown size={17} aria-hidden="true" />
             </button>
           </div>
 
           <div className="flex flex-1 flex-col gap-2 xl:max-w-[640px]">
             {audioStatus === 'error' && (
-              <div className="flex items-center justify-between gap-3 text-xs text-[#9B3D32] dark:text-[#F3A89F]" role="status" aria-live="polite">
+              <div className="player-error flex items-center justify-between gap-3 text-xs text-[#9B3D32] dark:text-[#F3A89F]" role="status" aria-live="polite">
                 <span>{isOnline ? 'Не удалось загрузить запись. Попробуйте ещё раз.' : 'Нет подключения к интернету. Проверьте соединение и повторите попытку.'}</span>
-                <button type="button" onClick={onRetry} className="shrink-0 rounded-full border border-current px-3 py-1.5 font-medium underline-offset-2 hover:underline">Повторить</button>
+                <button type="button" onClick={onRetry} className="player-action shrink-0 rounded-full border border-current px-3 py-1.5 font-medium underline-offset-2 hover:underline">Повторить</button>
               </div>
             )}
-            <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">
+            <div className="player-time flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-muted dark:text-darkmuted">
               <span>{formatDuration(currentTime)}</span>
               <span>{formatDuration(duration)}</span>
             </div>
-            <input type="range" aria-label={`Позиция воспроизведения: ${lecture.title}`} min={0} max={duration || 1} value={currentTime} onChange={(e) => onSeek(Number(e.target.value))} className="w-full accent-[#B99647] dark:accent-[#D9BC69]" />
+            <input type="range" aria-label={`Позиция воспроизведения: ${lecture.title}`} min={0} max={duration || 1} value={currentTime} onChange={(e) => onSeek(Number(e.target.value))} className="player-progress w-full accent-[#B99647] dark:accent-[#D9BC69]" />
           </div>
 
           <div className="flex flex-col gap-2 xl:flex-row xl:flex-wrap xl:items-center xl:justify-end">
             <div className="flex flex-wrap items-center justify-center gap-2 xl:justify-end">
-              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, -10))} aria-label="Перемотать назад на 10 секунд" title="Назад на 10 секунд" className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border border-black/5 bg-[#F8F6EF] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">−10с</button>
+              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, -10))} aria-label="Перемотать назад на 10 секунд" title="Назад на 10 секунд" className="player-control player-skip inline-flex min-h-11 min-w-16 items-center justify-center rounded-xl border border-black/5 bg-[#F8F6EF] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">−10с</button>
               <button onClick={onPrev} aria-label="Предыдущая лекция" className="icon-button min-h-11 min-w-11"><SkipBack size={16} /></button>
-              <button onClick={onTogglePlay} aria-label={isPlaying ? 'Пауза' : 'Воспроизвести'} aria-pressed={isPlaying} className="icon-button min-h-11 min-w-11 bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">{isPlaying ? <Pause size={16} /> : <Play size={16} />}</button>
+              <button onClick={onTogglePlay} aria-label={isPlaying ? 'Пауза' : 'Воспроизвести'} aria-pressed={isPlaying} className="icon-button player-play min-h-11 min-w-11 bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]">{isPlaying ? <Pause size={16} /> : <Play size={16} />}</button>
               <button onClick={onNext} aria-label="Следующая лекция" className="icon-button min-h-11 min-w-11"><SkipForward size={16} /></button>
-              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, 10))} aria-label="Перемотать вперёд на 10 секунд" title="Вперёд на 10 секунд" className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border border-black/5 bg-[#F8F6EF] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">+10с</button>
+              <button type="button" onClick={() => onSeek(offsetPlaybackTime(currentTime, duration, 10))} aria-label="Перемотать вперёд на 10 секунд" title="Вперёд на 10 секунд" className="player-control player-skip inline-flex min-h-11 min-w-16 items-center justify-center rounded-xl border border-black/5 bg-[#F8F6EF] px-3 text-xs font-semibold text-text dark:border-white/10 dark:bg-[#1C2B23] dark:text-darktext">+10с</button>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 xl:justify-end">
-              <label className="flex min-h-11 items-center gap-1 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]" title="Громкость">
+              <label className="player-control flex min-h-11 items-center gap-1 rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]" title="Громкость">
                 <Volume2 size={13} aria-hidden="true" />
                 <input aria-label="Громкость" type="range" min="0" max="1" step="0.05" value={volume} onChange={(e) => setVolume(Number(e.target.value))} className="w-16 accent-[#B99647] dark:accent-[#D9BC69]" />
               </label>
 
-              <select aria-label="Скорость воспроизведения" value={rate} onChange={(e) => setRate(Number(e.target.value))} className="min-h-11 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]">
+              <select aria-label="Скорость воспроизведения" value={rate} onChange={(e) => setRate(Number(e.target.value))} className="player-control player-select min-h-11 rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]">
                 {[0.5, 0.75, 1, 1.25, 1.5, 2].map((value) => (
                   <option key={value} value={value}>{value}x</option>
                 ))}
               </select>
 
-              <select aria-label="Таймер сна" value={sleepMinutes} onChange={(e) => setSleepMinutes(Number(e.target.value))} className="min-h-11 rounded-full border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]">
+              <select aria-label="Таймер сна" value={sleepMinutes} onChange={(e) => setSleepMinutes(Number(e.target.value))} className="player-control player-select min-h-11 rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#1C2B23]">
                 <option value={0}>Без таймера</option>
                 <option value={15}>15 мин</option>
                 <option value={30}>30 мин</option>
@@ -2041,7 +2050,7 @@ function AboutPage() {
             <h1 className="mt-3 max-w-3xl font-display text-5xl leading-none tracking-[-0.04em] text-text dark:text-darktext">Цифровая библиотека, построенная вокруг достоверности.</h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-muted dark:text-darkmuted">AL-FIRQA AN-NAJIYA собирает проверяемые аудиоматериалы в спокойную образовательную среду. Мы не публикуем неподтверждённые конспекты, цитаты или статистику активности.</p>
           </div>
-          <img src={`${import.meta.env.BASE_URL}logo-full.png`} alt="AL-FIRQA AN-NAJIYA" className="mx-auto max-h-44 w-full object-contain opacity-90" />
+          <img src={`${import.meta.env.BASE_URL}logo-arabic.png`} alt="الفرقة الناجية" className="mx-auto max-h-36 w-full object-contain" />
         </div>
       </section>
 
