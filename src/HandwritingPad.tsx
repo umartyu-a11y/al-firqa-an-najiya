@@ -120,7 +120,7 @@ export function HandwritingPad({ strokes = [], onChange, label }: { strokes?: Ha
         <button type="button" aria-pressed={tool === 'pen'} onClick={() => setTool('pen')} className={`rounded-full px-3 py-2 text-xs ${tool === 'pen' ? 'bg-[#173D32] text-white dark:bg-[#F1EEE5] dark:text-[#173D32]' : 'border border-black/10 text-text dark:border-white/10 dark:text-darktext'}`}>{t("Перо")}</button>
         <label className="flex min-w-40 items-center gap-2 text-xs text-muted dark:text-darkmuted">
           <span>{t("Толщина")}</span>
-          <input type="range" min="1" max="10" step="0.5" value={thicknessMm} onChange={(event) => setThicknessMm(Number(event.target.value))} aria-label={t("Толщина линии, миллиметры")} className="w-full accent-[#B99647] dark:accent-[#D9BC69]" />
+          <input type="range" min="0.1" max="10" step="0.1" value={thicknessMm} onChange={(event) => setThicknessMm(Number(event.target.value))} aria-label={t("Толщина линии, миллиметры")} className="w-full accent-[#B99647] dark:accent-[#D9BC69]" />
           <output className="w-10 text-right tabular-nums">{thicknessMm} {t("мм")}</output>
         </label>
         <button type="button" disabled={!safeStrokes.length} onClick={() => onChange(safeStrokes.slice(0, -1))} className="rounded-full border border-black/10 px-3 py-2 text-xs text-muted disabled:opacity-40 dark:border-white/10 dark:text-darkmuted">{t("Отменить")}</button>
