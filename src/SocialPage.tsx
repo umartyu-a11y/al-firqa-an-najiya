@@ -22,11 +22,11 @@ import type { SocialComment, SocialModerationQueue, SocialPost, SocialProfile, S
 import { isSupabaseConfigured } from './lib/supabaseConfig';
 
 const reportReasons: Array<{ value: SocialReportReason; label: string }> = [
-  { value: 'spam', label: t('Спам или реклама') },
-  { value: 'abuse', label: t('Оскорбления или угрозы') },
-  { value: 'unverified_religious_claim', label: t('Непроверенное религиозное утверждение или цитата') },
-  { value: 'privacy', label: t('Нарушение приватности') },
-  { value: 'other', label: t('Другая причина') }
+  { value: 'spam', label: 'Спам или реклама' },
+  { value: 'abuse', label: 'Оскорбления или угрозы' },
+  { value: 'unverified_religious_claim', label: 'Непроверенное религиозное утверждение или цитата' },
+  { value: 'privacy', label: 'Нарушение приватности' },
+  { value: 'other', label: 'Другая причина' }
 ];
 
 const formatSocialDate = (value: string) => new Intl.DateTimeFormat(document.documentElement.lang || 'ru', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
@@ -78,7 +78,7 @@ function SocialReportForm({
     <form onSubmit={submit} className="mt-3 space-y-2 rounded-xl border border-black/5 bg-[#F8F6EF] p-3 dark:border-white/10 dark:bg-[#1C2B23]">
       <label className="block text-xs font-medium text-text dark:text-darktext">{t("Причина жалобы")}
         <select value={reason} onChange={(event) => setReason(event.target.value as SocialReportReason)} className="mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-text dark:border-white/10 dark:bg-[#15221A] dark:text-darktext">
-          {reportReasons.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+          {reportReasons.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
         </select>
       </label>
       <label className="block text-xs font-medium text-text dark:text-darktext">{t("Подробности (необязательно)")}

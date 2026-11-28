@@ -666,7 +666,7 @@ export function KnowledgeMap({ onNavigate }: { onNavigate: (path: string) => voi
                 const taxonomy = taxonomyFilters.find((filter) => filter.id === item.taxonomyFilterId);
                 const filterSummary = [
                   item.kindFilter === 'all' ? t('Все типы') : t(kindLabels[item.kindFilter]),
-                  taxonomy ? `${taxonomy.relation === 'категория каталога' ? 'Категория' : 'Тег'}: ${taxonomy.title}` : item.taxonomyFilterId ? 'Старая категория или тег' : 'Все категории и теги'
+                  taxonomy ? `${t(taxonomy.relation === 'категория каталога' ? 'Категория' : 'Тег')}: ${taxonomy.title}` : item.taxonomyFilterId ? t('Старая категория или тег') : t('Все категории и теги')
                 ].join(' · ');
                 return (
                   <button key={JSON.stringify([item.query, item.kindFilter, item.taxonomyFilterId])} type="button" onClick={() => restoreSearchHistory(item)} title={`${item.query || 'Поиск без текста'} — ${filterSummary}`} className="max-w-full rounded-xl border border-black/5 bg-[#F8F6EF] px-3 py-2 text-left transition hover:border-[#B99647]/50 dark:border-white/10 dark:bg-[#1C2B23] dark:hover:border-[#D9BC69]/50">
