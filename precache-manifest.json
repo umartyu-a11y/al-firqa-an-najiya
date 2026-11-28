@@ -1,24 +1,24 @@
 {
   "assets": [
-    "./assets/CatalogPage-CmpueX3m.js",
-    "./assets/CollectionPages-2LoPzhM_.js",
-    "./assets/HandwritingPad-tZrW27Ut.js",
-    "./assets/KnowledgeMap-KQTDkcFy.js",
-    "./assets/LearningDashboard-DoKjOZB6.js",
-    "./assets/LecturePage-cJjknZby.js",
-    "./assets/SocialPage-CzifUsAK.js",
+    "./assets/CatalogPage-B-A11zfP.js",
+    "./assets/CollectionPages-B0hoJW7V.js",
+    "./assets/HandwritingPad-DS9gbk0B.js",
+    "./assets/KnowledgeMap-B9rOiEuM.js",
+    "./assets/LearningDashboard-4F-3Z2Zw.js",
+    "./assets/LecturePage-6DDa9tph.js",
+    "./assets/SocialPage-UFPuCIUW.js",
     "./assets/abuyahya-next-additions-Bm9CFnnV.js",
     "./assets/abuyahya-next-outlines-CAEVULTc.js",
     "./assets/abuyahya-next-texts-Dl9N3-XL.js",
-    "./assets/bookmark-D3l-yD6Y.js",
-    "./assets/index-D3HQ95oJ.css",
-    "./assets/index-mY8JrseP.js",
+    "./assets/bookmark-D9JNa_yV.js",
+    "./assets/index-C5Yc_RCT.js",
+    "./assets/index-Cw4eZiHH.css",
     "./assets/kniga-edinobozhiya-CwxWSHlt.js",
     "./assets/lecture-outlines-D3LLFJyb.js",
     "./assets/lectureNotes-CiF8u8y3.js",
     "./assets/sharh-as-sunna-texts-jUUoFmD5.js",
-    "./assets/supabase-Bh5BBkrj.js",
     "./assets/supabase-f4bNl52y.js",
+    "./assets/supabase-n4Nwht5N.js",
     "./assets/tri-osnovy-B9x_x-bO.js",
     "./books/tri-osnovy.pdf",
     "./favicon.svg",
@@ -35,5 +35,5 @@
     "./sitemap.xml",
     "./transcripts/problema-zla.txt"
   ],
-  "totalBytes": 3870990
+  "totalBytes": 3874120
 }
