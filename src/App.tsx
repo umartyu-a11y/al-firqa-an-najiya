@@ -1168,12 +1168,7 @@ function App() {
               <div className="brand-logo-frame flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#C4A454]/45 bg-white p-1 shadow-sm sm:h-11 sm:w-[54px]">
                 <img src={`${import.meta.env.BASE_URL}logo-arabic.png`} alt="الفرقة الناجية" className="h-full w-full object-contain" />
               </div>
-              <div className="text-left">
-                <div className="font-semibold tracking-[0.12em] text-[10px] uppercase text-muted dark:text-darkmuted">
-                  AL-FIRQA
-                </div>
-                <div className="font-display text-lg leading-none text-text dark:text-darktext">AN-NAJIYA</div>
-              </div>
+              <span className="brand-wordmark" dir="ltr">@AlFirqaAnNajiyya</span>
             </button>
 
             <nav className="hidden items-center gap-3 xl:flex 2xl:gap-4">

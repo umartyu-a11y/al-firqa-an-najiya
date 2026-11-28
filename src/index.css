@@ -114,6 +114,16 @@ html[lang='ar'] .source-material h3 {
   letter-spacing: 0.01em;
 }
 
+.brand-wordmark {
+  color: #A77D32;
+  font-family: 'Great Vibes', 'Pinyon Script', 'Monotype Corsiva', 'Bickham Script Pro', cursive;
+  font-size: clamp(1.25rem, 4.5vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 html[lang='ar'] .editorial-script {
   font-family: 'Aref Ruqaa', 'Diwani Letter', 'Amiri', serif;
 }
