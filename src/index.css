@@ -4,7 +4,8 @@
 
 :root {
   color-scheme: light;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Manrope', 'Inter', sans-serif;
+  font-weight: 500;
   background: #F3F0E8;
   color: #173D32;
   font-synthesis: none;
@@ -72,14 +73,49 @@ a {
 
 :lang(ar),
 .font-arabic {
-  font-family: 'Amiri', serif;
+  font-family: 'DIN Next LT Arabic Bold', 'IBM Plex Sans Arabic', 'Cairo', 'Noto Naskh Arabic', 'Amiri', serif;
+  font-weight: 700;
+}
+
+.font-display {
+  font-family: 'Montserrat', 'Manrope', 'Gilroy ExtraBold', 'TT Hoves Pro Bold', sans-serif;
+  font-weight: 800;
+}
+
+html[lang='ar'] .font-display {
+  font-family: 'DIN Next LT Arabic Bold', 'Cairo', 'IBM Plex Sans Arabic', 'Aref Ruqaa', 'Amiri', serif;
+  font-weight: 800;
+}
+
+.note-content,
+.source-material {
+  font-family: 'Inter', 'Manrope', 'Montserrat', sans-serif;
+  font-weight: 500;
+}
+
+html[lang='ar'] .note-content,
+html[lang='ar'] .source-material {
+  font-family: 'Noto Naskh Arabic', 'Amiri', 'IBM Plex Sans Arabic', serif;
+  font-weight: 500;
+}
+
+html[lang='ar'] .note-content h2,
+html[lang='ar'] .note-content h3,
+html[lang='ar'] .source-material h2,
+html[lang='ar'] .source-material h3 {
+  font-family: 'DIN Next LT Arabic Bold', 'Cairo', 'IBM Plex Sans Arabic', 'Aref Ruqaa', serif;
+  font-weight: 800;
 }
 
 .editorial-script {
-  font-family: 'Caveat', cursive;
+  font-family: 'Great Vibes', 'Pinyon Script', 'Monotype Corsiva', 'Bickham Script Pro', 'Caveat', cursive;
   font-size: clamp(1.5rem, 2.7vw, 2.15rem);
   font-weight: 600;
   letter-spacing: 0.01em;
+}
+
+html[lang='ar'] .editorial-script {
+  font-family: 'Aref Ruqaa', 'Diwani Letter', 'Amiri', serif;
 }
 
 .panel {
@@ -379,6 +415,11 @@ html[dir='rtl'] .text-left {
 
 html[dir='rtl'] .text-right {
   text-align: left;
+}
+
+html[dir='rtl'] .social-links > div {
+  right: 0;
+  left: auto;
 }
 
 html[dir='rtl'] input[type='range'] {

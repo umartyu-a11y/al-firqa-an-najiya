@@ -195,7 +195,7 @@ export function CourseSourceText({ lecture }: { lecture: Lecture }) {
   if (!source) return null;
 
   return (
-    <section className="panel p-5 sm:p-6" aria-labelledby="source-text-heading">
+    <section className="source-material panel p-5 sm:p-6" aria-labelledby="source-text-heading">
       <header className="border-b border-black/5 pb-4 dark:border-white/10">
         <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">{t("Материалы первоисточника")}</div>
         <h2 id="source-text-heading" className="mt-2 font-display text-3xl tracking-[-0.04em] text-text dark:text-darktext">{t("Текст урока №")}{lecture.lessonNumber}</h2>

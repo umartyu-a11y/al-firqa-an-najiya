@@ -136,7 +136,7 @@ export function LectureNotes({ lectureId, onSeek }: { lectureId: string; onSeek:
 
   if (!note) {
     return (
-      <section className="panel p-5" aria-labelledby="lecture-notes-heading">
+      <section className="note-content panel p-5" aria-labelledby="lecture-notes-heading">
         <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">{t("Учебные материалы")}</div>
         <h2 id="lecture-notes-heading" className="mt-2 font-display text-3xl tracking-[-0.04em] text-text dark:text-darktext">{t("Конспект лекции")}</h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted dark:text-darkmuted">{t("Проверенный конспект для этой лекции ещё не опубликован. Здесь не показываются автоматически сгенерированные религиозные цитаты или неподтверждённые заметки.")}</p>
@@ -145,7 +145,7 @@ export function LectureNotes({ lectureId, onSeek }: { lectureId: string; onSeek:
   }
 
   return (
-    <section className="panel p-5 sm:p-6" aria-labelledby="lecture-notes-heading">
+    <section className="note-content panel p-5 sm:p-6" aria-labelledby="lecture-notes-heading">
       <header className="flex flex-col gap-3 border-b border-black/5 pb-5 dark:border-white/10 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="text-xs uppercase tracking-[0.14em] text-muted dark:text-darkmuted">{t("Конспект · версия")} {note.version}</div>

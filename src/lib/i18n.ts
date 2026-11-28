@@ -473,6 +473,8 @@ const arabicTranslations: Record<string, string> = {
   ,'конспекта': 'ملخصان'
   ,'конспектов': 'ملخصات'
   ,"Тег": "وسم"
+  ,"Ошибка": "الإبلاغ عن خطأ"
+  ,"Соцсети": "الشبكات الاجتماعية"
 };
 
 let activeLocale: Locale = 'ru';

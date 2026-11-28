@@ -17,10 +17,11 @@ export default {
         darkaccent: '#D9BC69'
       },
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif'],
-        display: ['Montserrat', 'sans-serif'],
-        arabic: ['Amiri', 'serif'],
-        script: ['Caveat', 'cursive']
+        sans: ['Montserrat', 'Manrope', 'Inter', 'sans-serif'],
+        display: ['Montserrat', 'Manrope', 'Gilroy ExtraBold', 'TT Hoves Pro Bold', 'sans-serif'],
+        arabic: ['IBM Plex Sans Arabic', 'Cairo', 'Noto Naskh Arabic', 'Amiri', 'serif'],
+        naskh: ['Noto Naskh Arabic', 'Amiri', 'Aref Ruqaa', 'serif'],
+        script: ['Great Vibes', 'Pinyon Script', 'Monotype Corsiva', 'Bickham Script Pro', 'Caveat', 'cursive']
       }
     }
   },

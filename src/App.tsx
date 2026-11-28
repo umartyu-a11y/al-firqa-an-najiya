@@ -1278,10 +1278,19 @@ function App() {
             <div className="font-medium tracking-[0.08em] text-text dark:text-darktext">AL-FIRQA AN-NAJIYA</div>
             <div>{t("Исламские лекции и архив знаний")}</div>
           </div>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+          <div className="mt-5 flex flex-wrap items-start gap-x-5 gap-y-3 text-xs">
             {[['Книги', '/books'], ['Тексты', '/texts'], ['Словарь', '/dictionary'], ['Курсы', '/courses'], ['Карта знаний', '/knowledge'], ['Сообщество', '/social'], ['О проекте', '/about']].map(([label, path]) => (
               <button key={path} onClick={() => navigate(path)} className="text-muted underline-offset-4 transition hover:text-text hover:underline dark:text-darkmuted dark:hover:text-darktext">{t(label)}</button>
             ))}
+            <a href="https://t.me/logo_tyu" target="_blank" rel="noreferrer" className="text-muted underline-offset-4 transition hover:text-text hover:underline dark:text-darkmuted dark:hover:text-darktext">{t('Ошибка')}</a>
+            <details className="social-links relative">
+              <summary className="cursor-pointer list-none text-muted underline-offset-4 transition hover:text-text hover:underline dark:text-darkmuted dark:hover:text-darktext">{t('Соцсети')}</summary>
+              <div className="absolute bottom-full left-0 z-50 mb-2 min-w-40 rounded-2xl border border-black/10 bg-white p-2 shadow-xl dark:border-white/10 dark:bg-[#15221A]">
+                <a href="https://www.youtube.com/results?search_query=AL-FIRQA+AN-NAJIYA" target="_blank" rel="noreferrer" className="block rounded-xl px-3 py-2 text-text hover:bg-black/5 dark:text-darktext dark:hover:bg-white/10">YouTube</a>
+                <a href="https://t.me/logo_tyu" target="_blank" rel="noreferrer" className="block rounded-xl px-3 py-2 text-text hover:bg-black/5 dark:text-darktext dark:hover:bg-white/10">Telegram</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="block rounded-xl px-3 py-2 text-text hover:bg-black/5 dark:text-darktext dark:hover:bg-white/10">Instagram</a>
+              </div>
+            </details>
           </div>
         </footer>
       </div>
