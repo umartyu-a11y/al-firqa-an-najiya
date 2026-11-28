@@ -110,6 +110,8 @@ const isAdditionalCycleId = (id: string) => additionalCycleIds.some((cycleId) =>
 const isAdditionalLectureId = (id: string) => additionalCycleIds.some((cycleId) => id.startsWith(`${cycleId}-`));
 let additionalLecturesById: Record<string, Lecture> = {};
 const getLectureById = (id: string) => additionalLecturesById[id] ?? lectureData.find((lecture) => lecture.id === id);
+const getLectureBookTitle = (lecture: Lecture) => bookData.find((book) => book.cycleId === lecture.cycleId)?.title ?? lecture.cycle;
+const getExportFooter = () => `<footer class="brand-footer"><img src="${new URL(`${import.meta.env.BASE_URL}logo-arabic.png`, window.location.origin).href}" alt="AL-FIRQA AN-NAJIYA logo"/><div>AL-FIRQA AN-NAJIYA</div></footer>`;
 
 const readAudioProgressSnapshot = (): Record<string, LectureProgressEntry> => {
   try {
@@ -820,6 +822,7 @@ function App() {
     const lines = [
       'AL-FIRQA AN-NAJIYA',
       `Лекция: ${lecture.title}`,
+      `Книга: ${getLectureBookTitle(lecture)}`,
       `Автор: ${lecture.author}`,
       `Цикл: ${lecture.cycle}`,
       '',
@@ -838,7 +841,7 @@ function App() {
     const popup = window.open('', '_blank', 'width=760,height=900');
     if (!popup) return;
     const rows = items.map((item) => `<article><h2>${escapeHtml(formatDuration(item.time))}</h2><div class="meta">Теги: ${escapeHtml((item.tags || []).join(', ') || '—')}</div>${renderHandwritingSvg(item.handwriting)}<p>${escapeHtml(item.note?.trim() || 'Без заметки')}</p></article>`).join('');
-    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${escapeHtml(lecture.title)} — закладки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#173D32}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#98793B}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Закладки и заметки</h1><div>${escapeHtml(lecture.title)}</div><small>${escapeHtml(lecture.author)} · ${escapeHtml(lecture.cycle)}</small></header>${rows || '<p>Закладок пока нет.</p>'}</body></html>`);
+    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${escapeHtml(lecture.title)} — закладки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#173D32}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}.meta{font-size:13px;color:#66717d;margin:5px 0}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#98793B}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}.brand-footer{margin:42px auto 0;text-align:center;color:#98793B;font-size:14px;font-weight:700;letter-spacing:.1em}.brand-footer img{display:block;width:58px;height:58px;object-fit:contain;margin:0 auto 8px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Закладки и заметки</h1><div>Лекция: ${escapeHtml(lecture.title)}</div><div class="meta">Книга: ${escapeHtml(getLectureBookTitle(lecture))}</div><small>${escapeHtml(lecture.author)} · ${escapeHtml(lecture.cycle)}</small></header>${rows || '<p>Закладок пока нет.</p>'}${getExportFooter()}</body></html>`);
     popup.document.close();
     popup.focus();
     window.setTimeout(() => popup.print(), 250);
@@ -848,7 +851,7 @@ function App() {
     const entries = bookmarks.map((item) => ({ item, lecture: getLectureById(item.lectureId) })).filter((entry): entry is { item: BookmarkItem; lecture: Lecture } => Boolean(entry.lecture));
     const lines = ['AL-FIRQA AN-NAJIYA', 'Все закладки и заметки', `Экспортировано: ${new Date().toLocaleString('ru-RU')}`, ''];
     entries.forEach(({ item, lecture }, index) => {
-      lines.push(`${index + 1}. ${lecture.title}`, `Автор: ${lecture.author}`, `Позиция: ${formatDuration(item.time)}`, `Теги: ${(item.tags || []).join(', ') || '—'}`, item.note?.trim() || 'Без заметки', ...(item.handwriting?.length ? ['Рукописный рисунок включён в PDF и JSON-резервную копию.'] : []), '');
+      lines.push(`${index + 1}. ${lecture.title}`, `Книга: ${getLectureBookTitle(lecture)}`, `Автор: ${lecture.author}`, `Позиция: ${formatDuration(item.time)}`, `Теги: ${(item.tags || []).join(', ') || '—'}`, item.note?.trim() || 'Без заметки', ...(item.handwriting?.length ? ['Рукописный рисунок включён в PDF и JSON-резервную копию.'] : []), '');
     });
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -863,8 +866,8 @@ function App() {
     const entries = bookmarks.map((item) => ({ item, lecture: getLectureById(item.lectureId) })).filter((entry): entry is { item: BookmarkItem; lecture: Lecture } => Boolean(entry.lecture));
     const popup = window.open('', '_blank', 'width=760,height=900');
     if (!popup) return;
-    const rows = entries.map(({ item, lecture }) => `<article><h2>${escapeHtml(lecture.title)}</h2><div class="meta">${escapeHtml(lecture.author)} · ${escapeHtml(formatDuration(item.time))} · Теги: ${escapeHtml((item.tags || []).join(', ') || '—')}</div>${renderHandwritingSvg(item.handwriting)}<p>${escapeHtml(item.note?.trim() || 'Без заметки')}</p></article>`).join('');
-    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>AL-FIRQA AN-NAJIYA — все заметки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#173D32}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#98793B}.meta{font-size:13px;color:#66717d;margin-bottom:10px}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Все закладки и заметки</h1><div>AL-FIRQA AN-NAJIYA</div><small>Экспортировано: ${escapeHtml(new Date().toLocaleString('ru-RU'))}</small></header>${rows || '<p>Закладок пока нет.</p>'}</body></html>`);
+    const rows = entries.map(({ item, lecture }) => `<article><h2>${escapeHtml(lecture.title)}</h2><div class="meta">Книга: ${escapeHtml(getLectureBookTitle(lecture))} · ${escapeHtml(lecture.author)} · ${escapeHtml(formatDuration(item.time))} · Теги: ${escapeHtml((item.tags || []).join(', ') || '—')}</div>${renderHandwritingSvg(item.handwriting)}<p>${escapeHtml(item.note?.trim() || 'Без заметки')}</p></article>`).join('');
+    popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>AL-FIRQA AN-NAJIYA — все заметки</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#173D32}h1{font-size:28px;margin-bottom:8px}header{border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:24px}article{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}h2{font-size:18px;margin:0 0 8px;color:#98793B}.meta{font-size:13px;color:#66717d;margin-bottom:10px}p{white-space:pre-wrap;line-height:1.55;margin:0}.handwriting svg{display:block;width:100%;height:auto;max-height:240px;margin:12px 0;border:1px solid #ddd;border-radius:10px}.brand-footer{margin:42px auto 0;text-align:center;color:#98793B;font-size:14px;font-weight:700;letter-spacing:.1em}.brand-footer img{display:block;width:58px;height:58px;object-fit:contain;margin:0 auto 8px}@media print{body{margin:0 auto}}</style></head><body><header><h1>Все закладки и заметки</h1><div>AL-FIRQA AN-NAJIYA</div><small>Экспортировано: ${escapeHtml(new Date().toLocaleString('ru-RU'))}</small></header>${rows || '<p>Закладок пока нет.</p>'}${getExportFooter()}</body></html>`);
     popup.document.close();
     popup.focus();
     window.setTimeout(() => popup.print(), 250);
