@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { X } from 'lucide-react';
 
 type TranslationSelection = {
   word: string;
@@ -11,6 +10,8 @@ type TranslationSelection = {
 
 type TranslationResult = {
   text: string;
+  word: string;
+  from: 'ru' | 'ar';
   status: 'loading' | 'ready' | 'error';
 };
 
@@ -106,7 +107,10 @@ export function WordTranslator() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (event.button !== 0 || !(event.target instanceof Element)) return;
-      if (event.target.closest('.word-translation-popover')) return;
+      if (event.target.closest('.word-translation-popover')) {
+        setSelection(null);
+        return;
+      }
       const clicked = findClickedWord(event);
       if (!clicked) {
         setSelection(null);
@@ -133,13 +137,13 @@ export function WordTranslator() {
       return;
     }
     const controller = new AbortController();
-    setResult({ text: '', status: 'loading' });
+    setResult({ text: '', word: selection.word, from: selection.from, status: 'loading' });
     void translateWord(selection.word, selection.from, selection.to, controller.signal)
       .then((text) => {
-        if (!controller.signal.aborted) setResult({ text, status: 'ready' });
+        if (!controller.signal.aborted) setResult({ text, word: selection.word, from: selection.from, status: 'ready' });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setResult({ text: '', status: 'error' });
+        if (!controller.signal.aborted) setResult({ text: '', word: selection.word, from: selection.from, status: 'error' });
       });
     return () => controller.abort();
   }, [selection]);
@@ -152,44 +156,18 @@ export function WordTranslator() {
     };
   }, [selection]);
 
-  if (!selection || !position) return null;
-  const isArabic = document.documentElement.lang === 'ar';
-  const directionLabel = selection.from === 'ru'
-    ? (isArabic ? 'من الروسية إلى العربية' : 'с русского на арабский')
-    : (isArabic ? 'من العربية إلى الروسية' : 'с арабского на русский');
+  if (!selection || !position || result?.status !== 'ready' || result.word !== selection.word || result.from !== selection.from) return null;
 
   return (
     <div
-      className="word-translation-popover fixed z-[100] w-[272px] rounded-2xl border border-[#B99647]/35 bg-white p-4 text-left text-[#173D32] shadow-[0_16px_44px_rgba(16,38,29,0.22)] dark:border-[#D9BC69]/35 dark:bg-[#15221A] dark:text-[#F1EEE5]"
+      className="word-translation-popover fixed z-[100] max-w-[calc(100vw-24px)] rounded-xl border border-[#B99647]/35 bg-white px-4 py-3 text-base font-semibold text-[#173D32] shadow-[0_12px_32px_rgba(16,38,29,0.2)] dark:border-[#D9BC69]/35 dark:bg-[#15221A] dark:text-[#F1EEE5]"
       style={position}
       role="status"
       aria-live="polite"
-      dir={isArabic ? 'rtl' : 'ltr'}
+      lang={selection.to}
+      dir={selection.to === 'ar' ? 'rtl' : 'ltr'}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#806639] dark:text-[#D9BC69]">
-            {isArabic ? `ترجمة كلمة · ${directionLabel}` : `Перевод слова · ${directionLabel}`}
-          </div>
-          <div className="mt-1 break-words text-base font-semibold" lang={selection.from}>{selection.word}</div>
-        </div>
-        <button
-          type="button"
-          onClick={() => setSelection(null)}
-          aria-label={isArabic ? 'إغلاق الترجمة' : 'Закрыть перевод'}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-current/70 hover:bg-black/5 hover:text-current dark:hover:bg-white/10"
-        >
-          <X size={16} />
-        </button>
-      </div>
-      <div className="mt-2 min-h-6 break-words text-sm leading-6" lang={selection.to} dir={selection.to === 'ar' ? 'rtl' : 'ltr'}>
-        {result?.status === 'loading' && (isArabic ? 'جارٍ البحث عن الترجمة…' : 'Ищем перевод…')}
-        {result?.status === 'ready' && result.text}
-        {result?.status === 'error' && (isArabic ? 'تعذر الحصول على الترجمة. تحقق من الاتصال وحاول مجددًا.' : 'Не удалось получить перевод. Проверьте интернет и нажмите на слово ещё раз.')}
-      </div>
-      <div className="mt-2 text-[10px] leading-4 text-current/55">
-        {isArabic ? 'تُترجم كلمة واحدة عند النقر؛ قد يعتمد المعنى على السياق.' : 'Переводится только выбранное слово; значение может зависеть от контекста.'}
-      </div>
+      {result.text}
     </div>
   );
 }
