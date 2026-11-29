@@ -37,6 +37,7 @@ import { loadCloudLibrary, loadCloudProgress, saveCloudLibrary, saveCloudProgres
 import { getAuthSession, requestPersistentAccess, signOutUser, subscribeToAuth } from './lib/auth';
 import { createLocalLibraryBackup, MAX_LOCAL_BACKUP_BYTES, parseLocalLibraryBackup } from './lib/localBackup';
 import { sanitizeHandwritingStrokes } from './lib/handwriting';
+import { getOfflineAudio } from './lib/offlineAudio';
 import type { Session } from '@supabase/supabase-js';
 
 const CatalogPage = lazy(() => import('./CatalogPage').then(({ CatalogPage }) => ({ default: CatalogPage })));
@@ -266,12 +267,16 @@ function App() {
     sleepMinutes: 0,
     volume: Number(localStorage.getItem('affn-volume') ?? 1)
   });
+  const playerStateRef = useRef(playerState);
+  playerStateRef.current = playerState;
   const [playerVisible, setPlayerVisible] = useState(false);
   const [audioStatus, setAudioStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [repeatSegment, setRepeatSegment] = useState<{ start: number | null; end: number | null; active: boolean }>({ start: null, end: null, active: false });
   const [repeatLesson, setRepeatLesson] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioReadyLectureRef = useRef<string | null>(null);
+  const offlineAudioObjectUrlRef = useRef<string | null>(null);
   const audioFallbackAttempted = useRef(false);
   const restoringPosition = useRef(false);
   const handlingTrackEnd = useRef(false);
@@ -593,8 +598,44 @@ function App() {
     audioFallbackAttempted.current = false;
     restoringPosition.current = true;
     setAudioStatus('loading');
-    audio.src = lecture.audioUrl;
-    audio.load();
+    audio.pause();
+    audioReadyLectureRef.current = null;
+    let cancelled = false;
+
+    const loadAudio = async () => {
+      const offlineCopy = await getOfflineAudio(lecture.id).catch(() => null);
+      if (cancelled) return;
+
+      if (offlineAudioObjectUrlRef.current) {
+        URL.revokeObjectURL(offlineAudioObjectUrlRef.current);
+        offlineAudioObjectUrlRef.current = null;
+      }
+      if (offlineCopy) {
+        offlineAudioObjectUrlRef.current = URL.createObjectURL(offlineCopy.blob);
+        audio.src = offlineAudioObjectUrlRef.current;
+      } else {
+        audio.src = lecture.audioUrl;
+      }
+      audioReadyLectureRef.current = lecture.id;
+      audio.load();
+      if (playerStateRef.current.isPlaying) {
+        audio.play().catch(() => {
+          setPlayerState((prev) => ({ ...prev, isPlaying: false }));
+          setAudioStatus('error');
+        });
+      }
+    };
+    void loadAudio();
+
+    return () => {
+      cancelled = true;
+      audio.pause();
+      audioReadyLectureRef.current = null;
+      if (offlineAudioObjectUrlRef.current) {
+        URL.revokeObjectURL(offlineAudioObjectUrlRef.current);
+        offlineAudioObjectUrlRef.current = null;
+      }
+    };
   }, [currentLectureId, lectureMap]);
 
   useEffect(() => {
@@ -604,6 +645,7 @@ function App() {
   useEffect(() => {
     if (!audioRef.current) return;
     const audio = audioRef.current;
+    if (audioReadyLectureRef.current !== currentLectureId) return;
     audio.playbackRate = playerState.rate;
     if (playerState.isPlaying && currentLectureId) {
       audio.play().catch(() => {
@@ -1362,7 +1404,7 @@ function App() {
         onCanPlay={() => setAudioStatus('ready')}
         onPause={() => {
           const audio = audioRef.current;
-          if (handlingTrackEnd.current || restoringPosition.current) return;
+          if (handlingTrackEnd.current || restoringPosition.current || audioReadyLectureRef.current !== currentLectureId) return;
           if (!restoringPosition.current) {
             if (audio && audio.readyState >= 1) {
               persistPlaybackProgress(currentLectureId, audio.currentTime, audio.duration || playerState.duration, true);

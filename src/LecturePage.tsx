@@ -1,6 +1,6 @@
 import { t } from './lib/i18n';
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, Download, Printer } from 'lucide-react';
+import { Bookmark, Check, Download, LoaderCircle, Printer, Trash2 } from 'lucide-react';
 import { CourseSourceText } from './CourseSourceText';
 import { HandwritingPad } from './HandwritingPad';
 import { LectureNotes } from './LectureNotes';
@@ -8,6 +8,7 @@ import { lectureOutlines, type LectureOutlineEntry } from './data/lecture-outlin
 import { abuyahyaAdditionalOutlines } from './data/abuyahya-extra-outlines';
 import { formatDuration, getLectureTopicTitle, readQuizQuestions } from './lib/lecturePresentation';
 import { MAX_TRANSCRIPTION_SECONDS, transcribeAudioRange } from './lib/audioTranscription';
+import { deleteOfflineAudio, downloadLectureAudio, formatAudioSize, getOfflineAudio, type AudioDownloadProgress, type OfflineAudioRecord } from './lib/offlineAudio';
 import type { BookmarkItem, HandwritingStroke, Lecture, QuizQuestion } from './types';
 
 function AudioTranscriptSection({ sourceUrl }: { sourceUrl?: string }) {
@@ -100,6 +101,11 @@ export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorit
   const [additionalOutline, setAdditionalOutline] = useState<{ lectureId: string; entry: LectureOutlineEntry } | null>(null);
   const [transcriptionPhase, setTranscriptionPhase] = useState<'idle' | 'preparing' | 'recording' | 'transcribing'>('idle');
   const [transcriptionMessage, setTranscriptionMessage] = useState('');
+  const [offlineAudio, setOfflineAudio] = useState<OfflineAudioRecord | null>(null);
+  const [downloadProgress, setDownloadProgress] = useState<AudioDownloadProgress | null>(null);
+  const [offlineAudioMessage, setOfflineAudioMessage] = useState('');
+  const downloadAbortRef = useRef<AbortController | null>(null);
+  const isDownloadingAudio = downloadProgress !== null;
   const transcriptionBusy = transcriptionPhase !== 'idle';
   const canTranscribeRange = repeatSegment.start !== null && repeatSegment.end !== null
     && repeatSegment.end - repeatSegment.start >= 2
@@ -126,6 +132,56 @@ export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorit
     setQuizSubmitted(false);
     setQuizMode('take');
   }, [lecture.id]);
+
+  useEffect(() => {
+    let current = true;
+    const updateOfflineAudio = () => {
+      void getOfflineAudio(lecture.id).then((record) => {
+        if (current) setOfflineAudio(record);
+      }).catch(() => {
+        if (current) setOfflineAudio(null);
+      });
+    };
+    updateOfflineAudio();
+    window.addEventListener('affn-offline-audio-updated', updateOfflineAudio);
+    return () => {
+      current = false;
+      window.removeEventListener('affn-offline-audio-updated', updateOfflineAudio);
+      downloadAbortRef.current?.abort();
+    };
+  }, [lecture.id]);
+
+  const handleDownloadLectureAudio = async () => {
+    if (isDownloadingAudio) return;
+    const controller = new AbortController();
+    downloadAbortRef.current = controller;
+    setOfflineAudioMessage('');
+    setDownloadProgress({ loaded: 0, total: null });
+    try {
+      const record = await downloadLectureAudio(lecture.id, lecture.title, lecture.audioUrl, setDownloadProgress, controller.signal);
+      setOfflineAudio(record);
+      setOfflineAudioMessage(t('Аудио сохранено на этом устройстве и доступно офлайн.'));
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        setOfflineAudioMessage(t(error instanceof Error ? error.message : 'Не удалось скачать аудио.'));
+      }
+    } finally {
+      if (downloadAbortRef.current === controller) {
+        downloadAbortRef.current = null;
+        setDownloadProgress(null);
+      }
+    }
+  };
+
+  const handleDeleteOfflineAudio = async () => {
+    try {
+      await deleteOfflineAudio(lecture.id);
+      setOfflineAudio(null);
+      setOfflineAudioMessage(t('Офлайн-копия удалена с устройства.'));
+    } catch (error) {
+      setOfflineAudioMessage(t(error instanceof Error ? error.message : 'Не удалось удалить аудио с устройства.'));
+    }
+  };
 
   useEffect(() => {
     setSourceText('');
@@ -254,6 +310,16 @@ export function LecturePage({ lecture, cycleLectures, favorites, onToggleFavorit
                   {t("Открыть источник")}
                 </a>
               )}
+            </div>
+            <div className="mt-4 max-w-2xl rounded-2xl border border-black/5 bg-[#F8F6EF] p-4 dark:border-white/10 dark:bg-[#171717]">
+              <div className="flex flex-wrap items-center gap-2">
+                {!isDownloadingAudio && !offlineAudio && <button type="button" onClick={() => void handleDownloadLectureAudio()} disabled={!navigator.onLine} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173D32] px-4 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#F1EEE5] dark:text-[#173D32]"><Download size={15} />{t('Скачать аудио для офлайн-прослушивания')}</button>}
+                {isDownloadingAudio && <><div role="status" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-black/5 px-4 py-2 text-sm text-text dark:border-white/10 dark:text-darktext"><LoaderCircle size={15} className="animate-spin" />{t('Скачивание…')} {downloadProgress?.total ? `${Math.min(100, Math.round(downloadProgress.loaded / downloadProgress.total * 100))}%` : formatAudioSize(downloadProgress?.loaded || 0)}</div><button type="button" onClick={() => downloadAbortRef.current?.abort()} className="min-h-11 rounded-full px-3 py-2 text-sm text-muted underline underline-offset-4 dark:text-darkmuted">{t('Отменить')}</button></>}
+                {offlineAudio && !isDownloadingAudio && <div className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-700/10 px-4 py-2 text-sm text-emerald-800 dark:text-emerald-300"><Check size={15} />{t('Сохранено на устройстве')} · {formatAudioSize(offlineAudio.size)}</div>}
+                {offlineAudio && !isDownloadingAudio && <button type="button" onClick={() => void handleDeleteOfflineAudio()} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-black/5 px-3 py-2 text-sm text-muted dark:border-white/10 dark:text-darkmuted"><Trash2 size={14} />{t('Удалить офлайн-копию')}</button>}
+              </div>
+              <p className="mt-2 text-xs leading-5 text-muted dark:text-darkmuted">{t(offlineAudio ? 'Плеер будет использовать эту копию, даже если интернет пропадёт. Файл хранится только на этом устройстве.' : 'Скачивайте лекции по одной. Для первого скачивания нужны интернет и вход в аккаунт; аудио сохраняется только на этом устройстве.')}</p>
+              {!!offlineAudioMessage && <p role="status" aria-live="polite" className="mt-2 break-words text-xs leading-5 text-muted dark:text-darkmuted">{offlineAudioMessage}</p>}
             </div>
           </div>
 

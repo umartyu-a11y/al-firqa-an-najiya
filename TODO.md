@@ -69,6 +69,9 @@
 ## 11. Offline Mode
 - [x] Preserve the current service-worker app-shell/static-asset offline fallback; keep private API responses and third-party audio out of the public cache.
 - [x] Link and verify the PWA manifest path and start URL for the GitHub Pages subpath.
+- [ ] Let a signed-in user download one selected lecture at a time for offline listening; show progress, allow cancellation, report storage/download errors, show saved size and remove the local copy.
+- [ ] Store saved audio on the current device in IndexedDB, use that copy in the in-app player when available without network access, and never expose the Supabase service-role key in browser code.
+- [ ] Deploy the authenticated, allow-listed Supabase audio proxy separately from GitHub Pages and verify downloading online followed by playback offline on a supported device before calling the feature live.
 - [ ] Manage service-worker version updates without losing saved local data.
 - [ ] Offer offline books/audio only when publication rights are confirmed and the user can see storage size, download progress, failure state and remove the saved copy.
 
