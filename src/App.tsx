@@ -38,6 +38,7 @@ import { getAuthSession, requestPersistentAccess, signOutUser, subscribeToAuth }
 import { createLocalLibraryBackup, MAX_LOCAL_BACKUP_BYTES, parseLocalLibraryBackup } from './lib/localBackup';
 import { sanitizeHandwritingStrokes } from './lib/handwriting';
 import { getOfflineAudio } from './lib/offlineAudio';
+import { WordTranslator } from './WordTranslator';
 import type { Session } from '@supabase/supabase-js';
 
 const CatalogPage = lazy(() => import('./CatalogPage').then(({ CatalogPage }) => ({ default: CatalogPage })));
@@ -201,6 +202,7 @@ function App() {
   }, [locale]);
 
   const [route, setRoute] = useState<'home' | 'catalog' | 'library' | 'social' | 'cycle' | 'author' | 'lecture' | 'category' | 'knowledge' | 'about' | 'resource'>(() => parseHash());
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [search, setSearch] = useState('');
   const [librarySearch, setLibrarySearch] = useState('');
   const [librarySearchType, setLibrarySearchType] = useState<LibrarySearchType>('all');
@@ -329,6 +331,7 @@ function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
+      window.scrollTo({ top: 0, behavior: 'auto' });
       const nextRoute = parseHash();
       if (nextRoute === 'lecture') {
         const routeMatch = window.location.hash.match(/^#\/lecture\/(.+)$/);
@@ -352,6 +355,23 @@ function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [currentLectureId]);
+
+  useEffect(() => {
+    let frame = 0;
+    const updateVisibility = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        setShowBackToTop(window.scrollY > 480);
+      });
+    };
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -511,6 +531,11 @@ function App() {
   };
 
   const navigate = (path: string) => {
+    const targetHash = path.startsWith('#') ? path : `#${path}`;
+    if (window.location.hash === targetHash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
     window.location.hash = path;
   };
 
@@ -1360,6 +1385,20 @@ function App() {
           </div>
         </footer>
       </div>
+
+      <WordTranslator />
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+          aria-label={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Наверх'}
+          title={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Наверх'}
+          className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#D9BC69]/50 bg-[#173D32] text-[#F8F5EA] shadow-[0_8px_24px_rgba(7,37,26,0.28)] transition hover:-translate-y-0.5 hover:bg-[#20513F] focus-visible:outline-offset-4 lg:bottom-6"
+        >
+          <ChevronUp size={21} aria-hidden="true" />
+        </button>
+      )}
 
       {playerVisible && <MiniPlayer
         lecture={currentLecture}
