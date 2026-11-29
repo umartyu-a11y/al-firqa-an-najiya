@@ -7,7 +7,11 @@ on:
 
 # The repository's Pages source is the gh-pages branch; pushing dist there publishes the site.
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -41,3 +45,19 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+
+      - name: Publish dist to GitHub Pages
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach ../gh-pages-deploy FETCH_HEAD
+          rsync -a --delete --exclude='.git' dist/ ../gh-pages-deploy/
+          touch ../gh-pages-deploy/.nojekyll
+          git -C ../gh-pages-deploy config user.name "github-actions[bot]"
+          git -C ../gh-pages-deploy config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C ../gh-pages-deploy add --all
+          if git -C ../gh-pages-deploy diff --cached --quiet; then
+            echo "Pages output is already up to date."
+          else
+            git -C ../gh-pages-deploy commit -m "Deploy ${GITHUB_SHA}"
+            git -C ../gh-pages-deploy push origin HEAD:gh-pages
+          fi
