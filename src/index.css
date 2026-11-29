@@ -476,6 +476,43 @@ html.dark body {
   transition: box-shadow 220ms var(--site-ease), border-color 220ms ease, background-color 220ms ease;
 }
 
+@media (max-width: 639px) {
+  .site-page-shell {
+    padding-inline-start: calc(1rem + env(safe-area-inset-left));
+    padding-inline-end: calc(1rem + env(safe-area-inset-right));
+    padding-top: calc(1.25rem + env(safe-area-inset-top));
+  }
+
+  .site-header {
+    top: max(0.75rem, calc(env(safe-area-inset-top) + 0.25rem));
+  }
+
+  .site-mobile-nav {
+    left: max(0.75rem, calc(env(safe-area-inset-left) + 0.5rem));
+    right: max(0.75rem, calc(env(safe-area-inset-right) + 0.5rem));
+  }
+
+  .player-dock:not(.player-dock-collapsed) {
+    padding-left: max(0.75rem, calc(env(safe-area-inset-left) + 0.5rem));
+    padding-right: max(0.75rem, calc(env(safe-area-inset-right) + 0.5rem));
+  }
+
+  .player-dock-collapsed {
+    right: max(0.75rem, calc(env(safe-area-inset-right) + 0.5rem));
+  }
+
+  .back-to-top {
+    right: max(1rem, calc(env(safe-area-inset-right) + 0.75rem));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  .player-dock:not(.player-dock-collapsed) {
+    padding-left: max(1.25rem, calc(env(safe-area-inset-left) + 0.5rem));
+    padding-right: max(1.25rem, calc(env(safe-area-inset-right) + 0.5rem));
+  }
+}
+
 html.dark .site-header-shell {
   border-color: rgba(217, 188, 105, 0.2);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.035);
@@ -530,6 +567,11 @@ html.dark .site-mobile-nav {
 .site-mobile-nav button[aria-current='page'] {
   box-shadow: inset 0 0 0 1px rgba(185, 150, 71, 0.17);
   font-weight: 700;
+}
+
+.back-to-top-with-player {
+  top: calc(env(safe-area-inset-top) + 6rem);
+  bottom: auto;
 }
 
 .panel {
@@ -599,7 +641,106 @@ footer {
     padding-top: 1.4rem;
     padding-bottom: 1.4rem;
   }
+}
 
+@media (max-width: 380px) {
+  .site-header-shell {
+    gap: 0.4rem;
+    padding-inline: 0.45rem;
+  }
+
+  .site-header-shell > button:first-child {
+    min-width: 0;
+    gap: 0.3rem;
+  }
+
+  .site-header-shell .brand-logo-frame {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.7rem;
+  }
+
+  .site-header-shell .brand-wordmark {
+    max-width: 31vw;
+    overflow: hidden;
+    font-size: clamp(0.78rem, 4.2vw, 0.95rem);
+    letter-spacing: 0;
+    text-overflow: ellipsis;
+  }
+
+  .site-header-shell > div:last-child {
+    gap: 0.25rem;
+  }
+
+  .site-header-shell > div:last-child > button {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .site-header-shell > div:last-child > button:nth-child(2) {
+    min-width: 2.5rem;
+    padding-inline: 0.3rem;
+    font-size: 0.65rem;
+  }
+
+  .site-mobile-nav button span {
+    overflow-wrap: anywhere;
+    font-size: clamp(0.47rem, 2.5vw, 0.56rem);
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header-shell .brand-wordmark {
+    max-width: 28vw;
+    font-size: 0.76rem;
+  }
+
+  .site-header-shell > div:last-child > button {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
+
+  .site-header-shell > div:last-child > button:nth-child(2) {
+    min-width: 2.35rem;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 900px) {
+  .site-header {
+    top: max(0.3rem, calc(env(safe-area-inset-top) + 0.15rem));
+    margin-bottom: 1rem;
+  }
+
+  .site-mobile-nav {
+    bottom: max(0.25rem, env(safe-area-inset-bottom));
+    padding: 0.25rem;
+  }
+
+  .site-mobile-nav button {
+    min-height: 2.35rem;
+    gap: 0.15rem;
+  }
+
+  .site-mobile-nav button svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .back-to-top-with-player {
+    top: max(5rem, calc(env(safe-area-inset-top) + 3.5rem));
+  }
+
+  .player-dock:not(.player-dock-collapsed) {
+    bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+
+  .player-dock > .player-shell {
+    max-height: max(4rem, calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16rem));
+    max-height: max(4rem, calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16rem));
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0.6rem;
+  }
 }
 
 @media (max-width: 640px) {

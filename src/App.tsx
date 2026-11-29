@@ -321,6 +321,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0F1A14' : '#F3F0E8');
     localStorage.setItem(storageKeys.theme, theme);
   }, [theme]);
 
@@ -1256,7 +1257,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-transparent text-text transition-colors duration-300 dark:bg-transparent dark:text-darktext">
-      <div className="mx-auto max-w-[1440px] px-4 pb-[calc(20rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 lg:px-8 lg:pb-32">
+      <div className="site-page-shell mx-auto max-w-[1440px] px-4 pb-[calc(20rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 lg:px-8 lg:pb-32">
         {!isOnline && <div role="status" aria-live="polite" className="mb-3 rounded-2xl border border-[#B99647]/30 bg-[#B99647]/10 px-4 py-3 text-sm text-text dark:border-[#D9BC69]/30 dark:bg-[#D9BC69]/10 dark:text-darktext">{t("Офлайн-режим: каталог, планы, локальные тексты и книга доступны из кэша. Аудио с внешнего сервера, сообщество и облачная синхронизация требуют подключения.")}</div>}
         <header className="site-header sticky top-3 z-40 mb-8">
           <div className="site-header-shell mx-auto flex max-w-[1280px] items-center justify-between rounded-[28px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_8px_30px_rgba(17,24,32,0.06)] backdrop-blur-xl sm:rounded-full sm:px-4 sm:py-3 dark:border-white/10 dark:bg-[#15221A]/85">
@@ -1396,7 +1397,7 @@ function App() {
           onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
           aria-label={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Наверх'}
           title={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Наверх'}
-          className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#D9BC69]/50 bg-[#173D32] text-[#F8F5EA] shadow-[0_8px_24px_rgba(7,37,26,0.28)] transition hover:-translate-y-0.5 hover:bg-[#20513F] focus-visible:outline-offset-4 lg:bottom-6"
+          className={`${playerVisible ? 'back-to-top-with-player' : ''} back-to-top fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#D9BC69]/50 bg-[#173D32] text-[#F8F5EA] shadow-[0_8px_24px_rgba(7,37,26,0.28)] transition hover:-translate-y-0.5 hover:bg-[#20513F] focus-visible:outline-offset-4 lg:bottom-6`}
         >
           <ChevronUp size={21} aria-hidden="true" />
         </button>
@@ -2001,7 +2002,7 @@ function MiniPlayer({ lecture, isPlaying, currentTime, duration, rate, audioStat
 
   if (collapsed) {
     return (
-      <div className="player-dock fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-3 z-50 xl:bottom-3 xl:right-5">
+      <div className="player-dock player-dock-collapsed fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-3 z-50 xl:bottom-3 xl:right-5">
         <button onClick={() => setCollapsed(false)} aria-label={t("Показать аудиоплеер")} title={t("Показать аудиоплеер")} className="player-collapsed-button inline-flex min-h-12 items-center gap-2 rounded-full border border-black/5 bg-white/95 px-4 py-3 text-sm font-medium text-text shadow-[0_12px_40px_rgba(17,24,32,0.2)] backdrop-blur-xl transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#15221A]/95 dark:text-darktext">
           <ChevronUp size={17} aria-hidden="true" />
           {t("Плеер")}
