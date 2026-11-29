@@ -1,0 +1,1 @@
+import{c as e}from"./supabase-f4bNl52y.js";import{i as s}from"./index-DPbI3xaD.js";const t="",o="",n=s?e(t,o,{auth:{persistSession:!0,autoRefreshToken:!0,detectSessionInUrl:!0}}):null;export{s as isSupabaseConfigured,n as supabase};
