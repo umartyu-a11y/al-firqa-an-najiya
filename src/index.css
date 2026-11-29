@@ -442,6 +442,166 @@ html[dir='rtl'] .player-dock .player-shell::after {
   left: -75px;
 }
 
+/* Shared editorial design system: restrained paper, evergreen and brass. */
+:root {
+  --site-ink: #173D32;
+  --site-paper: #FBF9F2;
+  --site-muted: #68766D;
+  --site-brass: #B99647;
+  --site-line: rgba(23, 61, 50, 0.11);
+  --site-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+html.dark {
+  --site-line: rgba(241, 238, 229, 0.12);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 9% 3%, rgba(185, 150, 71, 0.075), transparent 32rem),
+    radial-gradient(rgba(50, 66, 52, 0.055) 0.55px, transparent 0.7px);
+  background-size: auto, 5px 5px;
+}
+
+html.dark body {
+  background-image:
+    radial-gradient(ellipse at 9% 3%, rgba(217, 188, 105, 0.055), transparent 32rem),
+    radial-gradient(rgba(224, 204, 145, 0.035) 0.55px, transparent 0.7px);
+  background-size: auto, 5px 5px;
+}
+
+.site-header-shell {
+  border-color: rgba(185, 150, 71, 0.2);
+  box-shadow: 0 12px 36px rgba(23, 61, 50, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  transition: box-shadow 220ms var(--site-ease), border-color 220ms ease, background-color 220ms ease;
+}
+
+html.dark .site-header-shell {
+  border-color: rgba(217, 188, 105, 0.2);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.brand-logo-frame {
+  border-radius: 15px;
+  border-color: rgba(185, 150, 71, 0.32);
+  background: linear-gradient(145deg, #FFFDF8, #F2EBD8);
+  transition: transform 220ms var(--site-ease), box-shadow 220ms ease;
+}
+
+.site-header button:has(.brand-logo-frame):hover .brand-logo-frame {
+  transform: rotate(-2deg) scale(1.035);
+  box-shadow: 0 7px 18px rgba(23, 61, 50, 0.15);
+}
+
+.site-nav-link {
+  position: relative;
+  min-height: 40px;
+  border-radius: 999px;
+  padding: 0.55rem 0.78rem;
+  font-weight: 600;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms var(--site-ease);
+}
+
+.site-nav-link:hover {
+  transform: translateY(-1px);
+  background: rgba(185, 150, 71, 0.09);
+}
+
+.site-nav-link[aria-current='page'] {
+  background: rgba(185, 150, 71, 0.13);
+  color: #76591F;
+}
+
+html.dark .site-nav-link[aria-current='page'] {
+  background: rgba(217, 188, 105, 0.13);
+  color: #E6CD86;
+}
+
+.site-mobile-nav {
+  border-color: rgba(185, 150, 71, 0.22);
+  box-shadow: 0 14px 40px rgba(23, 61, 50, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+html.dark .site-mobile-nav {
+  border-color: rgba(217, 188, 105, 0.2);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35);
+}
+
+.site-mobile-nav button[aria-current='page'] {
+  box-shadow: inset 0 0 0 1px rgba(185, 150, 71, 0.17);
+  font-weight: 700;
+}
+
+.panel {
+  border-color: var(--site-line);
+  box-shadow: 0 8px 24px rgba(23, 61, 50, 0.045), 0 1px 2px rgba(23, 61, 50, 0.035);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms var(--site-ease), background-color 220ms ease;
+}
+
+article.panel:hover,
+a.panel:hover,
+button.panel:hover {
+  transform: translateY(-3px);
+  border-color: rgba(185, 150, 71, 0.35);
+  box-shadow: 0 16px 36px rgba(23, 61, 50, 0.1);
+}
+
+html.dark .panel {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.dark article.panel:hover,
+html.dark a.panel:hover,
+html.dark button.panel:hover {
+  border-color: rgba(217, 188, 105, 0.32);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+main > section > h1,
+main > section h2,
+main > section h3 {
+  text-wrap: balance;
+}
+
+main p {
+  text-wrap: pretty;
+}
+
+input:not([type='range']):not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  border-radius: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+input:not([type='range']):not([type='checkbox']):not([type='radio']):focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(185, 150, 71, 0.7);
+  box-shadow: 0 0 0 4px rgba(185, 150, 71, 0.12);
+}
+
+button:not(:disabled),
+a[href] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+footer {
+  border-color: var(--site-line);
+}
+
+@media (max-width: 639px) {
+  .site-header-shell {
+    border-radius: 22px;
+  }
+
+  .home-hero {
+    padding-top: 1.4rem;
+    padding-bottom: 1.4rem;
+  }
+
+}
+
 @media (max-width: 640px) {
   html[dir='rtl'] .home-hero::after {
     left: -210px;

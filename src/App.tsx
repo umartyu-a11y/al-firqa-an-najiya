@@ -1258,8 +1258,8 @@ function App() {
     <div className="min-h-screen bg-transparent text-text transition-colors duration-300 dark:bg-transparent dark:text-darktext">
       <div className="mx-auto max-w-[1440px] px-4 pb-[calc(20rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 lg:px-8 lg:pb-32">
         {!isOnline && <div role="status" aria-live="polite" className="mb-3 rounded-2xl border border-[#B99647]/30 bg-[#B99647]/10 px-4 py-3 text-sm text-text dark:border-[#D9BC69]/30 dark:bg-[#D9BC69]/10 dark:text-darktext">{t("Офлайн-режим: каталог, планы, локальные тексты и книга доступны из кэша. Аудио с внешнего сервера, сообщество и облачная синхронизация требуют подключения.")}</div>}
-        <header className="sticky top-3 z-40 mb-8">
-          <div className="mx-auto flex max-w-[1280px] items-center justify-between rounded-[28px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_8px_30px_rgba(17,24,32,0.06)] backdrop-blur-xl sm:rounded-full sm:px-4 sm:py-3 dark:border-white/10 dark:bg-[#15221A]/85">
+        <header className="site-header sticky top-3 z-40 mb-8">
+          <div className="site-header-shell mx-auto flex max-w-[1280px] items-center justify-between rounded-[28px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_8px_30px_rgba(17,24,32,0.06)] backdrop-blur-xl sm:rounded-full sm:px-4 sm:py-3 dark:border-white/10 dark:bg-[#15221A]/85">
             <button className="flex items-center gap-2 sm:gap-3" onClick={() => navigate('/')}>
               <div className="brand-logo-frame flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#C4A454]/45 bg-white p-1 shadow-sm sm:h-11 sm:w-[54px]">
                 <img src={`${import.meta.env.BASE_URL}logo-arabic.png`} alt="الفرقة الناجية" className="h-full w-full object-contain" />
@@ -1268,25 +1268,25 @@ function App() {
             </button>
 
             <nav className="hidden items-center gap-3 xl:flex 2xl:gap-4">
-              <button className="text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/catalog')}>
+              <button aria-current={currentHashPath.startsWith('/catalog') || currentHashPath.startsWith('/lecture/') || currentHashPath.startsWith('/category/') ? 'page' : undefined} className="site-nav-link text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/catalog')}>
                 {t("Лекции")}
               </button>
-              <button className="text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/courses')}>
+              <button aria-current={currentHashPath.startsWith('/courses') || currentHashPath.startsWith('/cycle/') ? 'page' : undefined} className="site-nav-link text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/courses')}>
                 {t("Курсы")}
               </button>
-              <button className="text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/author/abu-yahya-krymskiy')}>
+              <button aria-current={currentHashPath.startsWith('/author/') ? 'page' : undefined} className="site-nav-link text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/author/abu-yahya-krymskiy')}>
                 {t("Авторы")}
               </button>
-              <button className="text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/books')}>
+              <button aria-current={currentHashPath.startsWith('/books') ? 'page' : undefined} className="site-nav-link text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/books')}>
                 {t("Книги")}
               </button>
-              <button className="text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/knowledge')}>
+              <button aria-current={currentHashPath.startsWith('/knowledge') ? 'page' : undefined} className="site-nav-link text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/knowledge')}>
                 {t("Карта знаний")}
               </button>
-              <button className="text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/social')}>
+              <button aria-current={currentHashPath.startsWith('/social') ? 'page' : undefined} className="site-nav-link text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/social')}>
                 {t("Сообщество")}
               </button>
-              <button className="text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/about')}>
+              <button aria-current={currentHashPath.startsWith('/about') ? 'page' : undefined} className="site-nav-link text-sm text-text/80 transition hover:text-text dark:text-darktext/80 dark:hover:text-darktext" onClick={() => navigate('/about')}>
                 {t("О проекте")}
               </button>
             </nav>
@@ -1339,7 +1339,7 @@ function App() {
           {renderRoute()}
         </Suspense>
 
-        <nav aria-label={t("Быстрая навигация")} className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-6 gap-0.5 rounded-2xl border border-black/5 bg-white/90 p-1.5 shadow-[0_18px_60px_rgba(17,24,32,0.14)] backdrop-blur-xl sm:gap-1 sm:p-2 xl:hidden dark:border-white/10 dark:bg-[#15221A]/90">
+        <nav aria-label={t("Быстрая навигация")} className="site-mobile-nav fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-6 gap-0.5 rounded-2xl border border-black/5 bg-white/90 p-1.5 shadow-[0_18px_60px_rgba(17,24,32,0.14)] backdrop-blur-xl sm:gap-1 sm:p-2 xl:hidden dark:border-white/10 dark:bg-[#15221A]/90">
           {[
             { label: 'Главная', icon: <Sparkles size={16} />, path: '/' },
             { label: 'Лекции', icon: <BookOpenText size={16} />, path: '/catalog' },
@@ -1350,7 +1350,9 @@ function App() {
           ].map((item) => {
             const isActive = item.path === '/'
               ? currentHashPath === '/'
-              : currentHashPath === item.path || currentHashPath.startsWith(`${item.path}/`);
+              : (item.path === '/catalog' && (currentHashPath.startsWith('/lecture/') || currentHashPath.startsWith('/category/')))
+                || (item.path === '/courses' && currentHashPath.startsWith('/cycle/'))
+                || currentHashPath === item.path || currentHashPath.startsWith(`${item.path}/`);
             return (
               <button
                 key={item.path}
