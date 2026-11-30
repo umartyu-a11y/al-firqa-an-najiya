@@ -1257,6 +1257,16 @@ function App() {
 
   return (
     <div className="min-h-screen bg-transparent text-text transition-colors duration-300 dark:bg-transparent dark:text-darktext">
+      <a
+        href="#main-content"
+        className="skip-link fixed left-4 top-4 z-[100] -translate-y-[180%] rounded-full bg-[#173D32] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0 dark:bg-[#D9BC69] dark:text-[#173D32]"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+      >
+        {t("Перейти к основному содержимому")}
+      </a>
       <div className="site-page-shell mx-auto max-w-[1440px] px-4 pb-[calc(20rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 lg:px-8 lg:pb-32">
         {!isOnline && <div role="status" aria-live="polite" className="mb-3 rounded-2xl border border-[#B99647]/30 bg-[#B99647]/10 px-4 py-3 text-sm text-text dark:border-[#D9BC69]/30 dark:bg-[#D9BC69]/10 dark:text-darktext">{t("Офлайн-режим: каталог, планы, локальные тексты и книга доступны из кэша. Аудио с внешнего сервера, сообщество и облачная синхронизация требуют подключения.")}</div>}
         <header className="site-header sticky top-3 z-40 mb-8">
@@ -1336,9 +1346,11 @@ function App() {
           </div>
         </header>
 
-        <Suspense fallback={<div className="panel my-6 min-h-40 p-6 text-sm text-muted dark:text-darkmuted" role="status" aria-live="polite">{t("Загружаем раздел…")}</div>}>
-          {renderRoute()}
-        </Suspense>
+        <div id="main-content" tabIndex={-1} role="region" aria-label={t("Основное содержимое")} className="main-content-target outline-none">
+          <Suspense fallback={<div className="panel my-6 min-h-40 p-6 text-sm text-muted dark:text-darkmuted" role="status" aria-live="polite">{t("Загружаем раздел…")}</div>}>
+            {renderRoute()}
+          </Suspense>
+        </div>
 
         <nav aria-label={t("Быстрая навигация")} className="site-mobile-nav fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-6 gap-0.5 rounded-2xl border border-black/5 bg-white/90 p-1.5 shadow-[0_18px_60px_rgba(17,24,32,0.14)] backdrop-blur-xl sm:gap-1 sm:p-2 xl:hidden dark:border-white/10 dark:bg-[#15221A]/90">
           {[

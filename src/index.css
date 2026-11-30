@@ -264,6 +264,10 @@ html.dark .panel:hover {
   box-shadow: 0 4px 14px rgba(23, 61, 50, 0.1);
 }
 
+.main-content-target {
+  scroll-margin-top: 6rem;
+}
+
 .search-highlight {
   border-radius: 0.25rem;
   background: rgba(196, 164, 84, 0.3);

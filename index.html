@@ -3,21 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="AL-FIRQA AN-NAJIYA — исламские аудиолекции, архив знаний, лекции и циклы по акыде, таухиду, фикху, хадисам и тафсиру." />
+    <meta name="description" content="Архив исламских лекций и учебных материалов: каталог аудиолекций, последовательные учебные циклы, книги и тексты с указанием источников." />
     <meta name="theme-color" content="#F3F0E8" />
-    <meta property="og:title" content="AL-FIRQA AN-NAJIYA — Исламские лекции" />
-    <meta property="og:description" content="Премиальный цифровой архив исламских знаний." />
+    <link rel="canonical" href="https://umartyu-a11y.github.io/al-firqa-an-najiya/" />
+    <meta property="og:title" content="AL-FIRQA AN-NAJIYA — исламские лекции и учебные материалы" />
+    <meta property="og:description" content="Архив исламских лекций и учебных материалов: каталог аудиолекций, последовательные учебные циклы, книги и тексты с указанием источников." />
     <meta property="og:type" content="website" />
-    <title>AL-FIRQA AN-NAJIYA — Исламские лекции</title>
+    <meta property="og:url" content="https://umartyu-a11y.github.io/al-firqa-an-najiya/" />
+    <meta property="og:site_name" content="AL-FIRQA AN-NAJIYA" />
+    <meta property="og:image" content="https://umartyu-a11y.github.io/al-firqa-an-najiya/logo-arabic-app.png" />
+    <meta property="og:image:alt" content="Логотип AL-FIRQA AN-NAJIYA" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AL-FIRQA AN-NAJIYA — исламские лекции и учебные материалы" />
+    <meta name="twitter:description" content="Архив исламских лекций и учебных материалов с указанием источников." />
+    <meta name="twitter:image" content="https://umartyu-a11y.github.io/al-firqa-an-najiya/logo-arabic-app.png" />
+    <meta name="twitter:image:alt" content="Логотип AL-FIRQA AN-NAJIYA" />
+    <title>AL-FIRQA AN-NAJIYA — исламские лекции и учебные материалы</title>
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@800&family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@700&family=Inter:wght@500&family=Manrope:wght@600;800&family=Montserrat:wght@500;800&family=Noto+Naskh+Arabic:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="%BASE_URL%logo-arabic-app.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%logo-arabic-app.png" />
+    <style>
+      .static-fallback { min-height: 100vh; display: grid; place-items: center; padding: clamp(1.25rem, 5vw, 4rem); background: #F3F0E8; color: #173D32; font: 500 1rem/1.65 system-ui, sans-serif; }
+      .static-fallback__inner { width: min(100%, 64rem); padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid rgba(23, 61, 50, .12); border-radius: 1.75rem; background: #FBF9F2; }
+      .static-fallback__eyebrow { color: #806639; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+      .static-fallback h1 { margin: .75rem 0; font-size: clamp(2.25rem, 8vw, 4.25rem); line-height: 1.04; letter-spacing: -.04em; }
+      .static-fallback__lead { font-size: clamp(1.15rem, 3vw, 1.6rem); font-weight: 700; }
+      .static-fallback nav { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+      .static-fallback a { color: inherit; text-underline-offset: .2em; }
+      .static-fallback nav a { padding: .7rem 1rem; border: 1px solid rgba(23, 61, 50, .16); border-radius: 999px; background: #fff; text-decoration: none; }
+      @media (prefers-color-scheme: dark) { .static-fallback { background: #0F1A14; color: #F1EEE5; } .static-fallback__inner { border-color: rgba(255, 255, 255, .12); background: #15221A; } .static-fallback__eyebrow { color: #D9BC69; } .static-fallback nav a { border-color: rgba(255, 255, 255, .14); background: #1C2B23; } }
+      @media (max-width: 420px) { .static-fallback nav a { flex: 1 1 100%; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main id="main-content" class="static-fallback">
+        <div class="static-fallback__inner">
+          <p class="static-fallback__eyebrow">Архив лекций и знаний</p>
+          <h1>AL-FIRQA AN-NAJIYA</h1>
+          <p class="static-fallback__lead">Исламские лекции и учебные материалы</p>
+          <p>Каталог аудиолекций, последовательные учебные циклы, книги и тексты с указанием источников.</p>
+          <nav aria-label="Основные разделы">
+            <a href="./#/catalog">Найти лекцию</a>
+            <a href="./#/courses">Учебные циклы</a>
+            <a href="./#/books">Книги и материалы</a>
+          </nav>
+          <p><a href="./books/tri-osnovy.pdf">Открыть PDF книги «Три основы»</a></p>
+          <noscript>Для работы интерактивного каталога включите JavaScript. PDF книги можно открыть по ссылке выше.</noscript>
+        </div>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
